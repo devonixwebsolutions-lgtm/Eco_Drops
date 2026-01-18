@@ -1,0 +1,413 @@
+
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Solutions - EcoDrops</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome CDN -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="our_solution.css">
+    <link rel="stylesheet" href="footer.css">
+    </head>
+<body>
+    <!-- NAVBAR -->
+    <nav class="navbar">
+        <div class="logo">
+            <img src="./images/logo-removebg-preview.png" alt="EcoDrops Logo">
+            <span>EcoDrops</span>
+        </div>
+        <div class="menu-toggle" id="mobile-menu">
+            <span class="bar"></span>
+            <span class="bar"></span>
+            <span class="bar"></span>
+        </div>
+        <ul>
+            <li><a href="./index.html">Home</a></li>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="dev.html">Development</a></li>
+            <li><a href="./product.html">Products</a></li>
+            <li><a href="Blogs.html">Blogs</a></li>
+            <li><a href="contactus.html">Contact Us</a></li>
+        </ul>
+        <div class="actions">
+            <a href="#" class="get-started">Get Started</a>
+            <a href="tel:+9214587645" class="phone">+92 145 876 45</a>
+        </div>
+    </nav>
+
+    <!-- Solutions Header -->
+    <div class="solutions-header">
+        <h1>Our Solutions</h1>
+        <p>Innovative water management solutions designed to conserve resources, improve efficiency, and create sustainable communities</p>
+    </div>
+
+    <!-- Solutions Container -->
+    <div class="solutions-container">
+        <!-- Solution Categories -->
+        <div class="solution-categories">
+            <button class="category-btn active" onclick="filterSolutions('all')">All Solutions</button>
+            <button class="category-btn" onclick="filterSolutions('residential')">Residential</button>
+            <button class="category-btn" onclick="filterSolutions('commercial')">Commercial</button>
+            <button class="category-btn" onclick="filterSolutions('industrial')">Industrial</button>
+            <button class="category-btn" onclick="filterSolutions('agricultural')">Agricultural</button>
+        </div>
+
+        <!-- Solutions Grid -->
+        <div class="solutions-grid">
+            <!-- Solution 1 -->
+            <div class="solution-card" data-category="residential commercial">
+                <div class="solution-image">
+                    <img src="./images/Water-harvesting-system.jpg" alt="Rainwater Harvesting">
+                </div>
+                <div class="solution-content">
+                    <div class="solution-icon">
+                        <i class="fas fa-cloud-rain"></i>
+                    </div>
+                    <h3 class="solution-title">Rainwater Harvesting Systems</h3>
+                    <p class="solution-description">Complete rainwater harvesting solutions that capture, filter, and store rainwater for various uses, reducing dependence on municipal water supplies.</p>
+                    <ul class="solution-features">
+                        <li>Custom-designed collection systems</li>
+                        <li>Advanced filtration technology</li>
+                        <li>Automated monitoring and control</li>
+                        <li>Scalable for any property size</li>
+                    </ul>
+                    <a href="#" class="solution-link" onclick="openSolutionModal('rainwater'); return false;">Learn More</a>
+                </div>
+            </div>
+
+            <!-- Solution 2 -->
+            <div class="solution-card" data-category="residential commercial industrial">
+                <div class="solution-image">
+                    <img src="./images/advanced nanofiltration.jpg" alt="Water Purification">
+                </div>
+                <div class="solution-content">
+                    <div class="solution-icon">
+                        <i class="fas fa-tint"></i>
+                    </div>
+                    <h3 class="solution-title">Water Purification Systems</h3>
+                    <p class="solution-description">State-of-the-art purification systems using advanced nanotechnology to remove contaminants and ensure safe, clean water for all applications.</p>
+                    <ul class="solution-features">
+                        <li>Multi-stage filtration process</li>
+                        <li>Removes microplastics and chemicals</li>
+                        <li>Low energy consumption</li>
+                        <li>Minimal maintenance requirements</li>
+                    </ul>
+                    <a href="#" class="solution-link" onclick="openSolutionModal('purification'); return false;">Learn More</a>
+                </div>
+            </div>
+
+            <!-- Solution 3 -->
+            <div class="solution-card" data-category="commercial industrial agricultural">
+                <div class="solution-image">
+                    <img src="./images/smartmanagement.jpg" alt="Smart Water Management">
+                </div>
+                <div class="solution-content">
+                    <div class="solution-icon">
+                        <i class="fas fa-brain"></i>
+                    </div>
+                    <h3 class="solution-title">Smart Water Management</h3>
+                    <p class="solution-description">IoT-enabled water management systems that monitor usage, detect leaks, and optimize distribution through AI-powered analytics.</p>
+                    <ul class="solution-features">
+                        <li>Real-time monitoring and alerts</li>
+                        <li>Predictive maintenance capabilities</li>
+                        <li>Water usage optimization</li>
+                        <li>Mobile app integration</li>
+                    </ul>
+                    <a href="#" class="solution-link" onclick="openSolutionModal('smart'); return false;">Learn More</a>
+                </div>
+            </div>
+
+            <!-- Solution 4 -->
+            <div class="solution-card" data-category="residential agricultural">
+                <div class="solution-image">
+                    <img src="./images/sds-grey-water1-1366046573.jpg" alt="Greywater Recycling">
+                </div>
+                <div class="solution-content">
+                    <div class="solution-icon">
+                        <i class="fas fa-recycle"></i>
+                    </div>
+                    <h3 class="solution-title">Greywater Recycling</h3>
+                    <p class="solution-description">Innovative greywater treatment systems that recycle water from showers, sinks, and laundry for irrigation and toilet flushing.</p>
+                    <ul class="solution-features">
+                        <li>Biological treatment process</li>
+                        <li>Automated quality monitoring</li>
+                        <li>Reduces water consumption by 40%</li>
+                        <li>Easy integration with existing plumbing</li>
+                    </ul>
+                    <a href="#" class="solution-link" onclick="openSolutionModal('greywater'); return false;">Learn More</a>
+                </div>
+            </div>
+
+            <!-- Solution 5 -->
+            <div class="solution-card" data-category="commercial industrial">
+                <div class="solution-image">
+                    <img src="./images/audit.jpg" alt="Water Efficiency Audits">
+                </div>
+                <div class="solution-content">
+                    <div class="solution-icon">
+                        <i class="fas fa-clipboard-check"></i>
+                    </div>
+                    <h3 class="solution-title">Water Efficiency Audits</h3>
+                    <p class="solution-description">Comprehensive water usage audits that identify inefficiencies and recommend customized solutions for water conservation.</p>
+                    <ul class="solution-features">
+                        <li>Detailed usage analysis</li>
+                        <li>Leak detection services</li>
+                        <li>Custom conservation plans</li>
+                        <li>ROI calculations and projections</li>
+                    </ul>
+                    <a href="#" class="solution-link" onclick="openSolutionModal('audit'); return false;">Learn More</a>
+                </div>
+            </div>
+
+            <!-- Solution 6 -->
+            <div class="solution-card" data-category="agricultural">
+                <div class="solution-image">
+                    <img src="./images/irrigationsmart.jpg" alt="Agricultural Irrigation">
+                </div>
+                <div class="solution-content">
+                    <div class="solution-icon">
+                        <i class="fas fa-seedling"></i>
+                    </div>
+                    <h3 class="solution-title">Smart Irrigation Systems</h3>
+                    <p class="solution-description">Precision irrigation solutions that use weather data and soil moisture sensors to optimize water usage in agricultural settings.</p>
+                    <ul class="solution-features">
+                        <li>Weather-based scheduling</li>
+                        <li>Soil moisture monitoring</li>
+                        <li>Drip and micro-sprinkler options</li>
+                        <li>Remote control capabilities</li>
+                    </ul>
+                    <a href="#" class="solution-link" onclick="openSolutionModal('irrigation'); return false;">Learn More</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Process Section -->
+    <div class="process-section">
+        <div class="process-container">
+            <div class="section-header">
+                <h2>Our Process</h2>
+                <p>We follow a systematic approach to deliver the best water management solutions for your specific needs</p>
+            </div>
+            <div class="process-steps">
+                <div class="process-step">
+                    <div class="step-number">1</div>
+                    <div class="step-icon">
+                        <i class="fas fa-search"></i>
+                    </div>
+                    <h3 class="step-title">Assessment</h3>
+                    <p class="step-description">We conduct a thorough analysis of your water usage patterns and infrastructure to identify opportunities for improvement.</p>
+                </div>
+                <div class="process-step">
+                    <div class="step-number">2</div>
+                    <div class="step-icon">
+                        <i class="fas fa-drafting-compass"></i>
+                    </div>
+                    <h3 class="step-title">Design</h3>
+                    <p class="step-description">Our experts create customized solutions tailored to your specific requirements and budget constraints.</p>
+                </div>
+                <div class="process-step">
+                    <div class="step-number">3</div>
+                    <div class="step-icon">
+                        <i class="fas fa-tools"></i>
+                    </div>
+                    <h3 class="step-title">Implementation</h3>
+                    <p class="step-description">We install and configure the systems with minimal disruption to your daily operations.</p>
+                </div>
+                <div class="process-step">
+                    <div class="step-number">4</div>
+                    <div class="step-icon">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <h3 class="step-title">Monitoring</h3>
+                    <p class="step-description">Ongoing monitoring and maintenance ensure optimal performance and continued water savings.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Case Studies Section -->
+    <div class="solutions-container case-studies">
+        <div class="section-header">
+            <h2>Success Stories</h2>
+            <p>Discover how our solutions have helped organizations achieve their water conservation goals</p>
+        </div>
+        <div class="case-studies-grid">
+            <!-- Case Study 1 -->
+            <div class="case-study">
+                <div class="case-study-image">
+                    <img src="https://images.unsplash.com/photo-1497366754035-f200968a6e72?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" alt="Commercial Building">
+                </div>
+                <div class="case-study-content">
+                    <h3 class="case-study-title">Green Office Complex</h3>
+                    <div class="case-study-location">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <span>Seattle, WA</span>
+                    </div>
+                    <p class="case-study-description">Implementation of rainwater harvesting and greywater recycling systems in a 50,000 sq ft commercial building.</p>
+                    <div class="case-study-results">
+                        <div class="result-item">
+                            <div class="result-value">65%</div>
+                            <div class="result-label">Water Reduction</div>
+                        </div>
+                        <div class="result-item">
+                            <div class="result-value">$45K</div>
+                            <div class="result-label">Annual Savings</div>
+                        </div>
+                    </div>
+                    <a href="#" class="case-study-link" onclick="openCaseStudy('commercial'); return false;">Read Full Story →</a>
+                </div>
+            </div>
+
+            <!-- Case Study 2 -->
+            <div class="case-study">
+                <div class="case-study-image">
+                    <img src="https://images.unsplash.com/photo-1521791136064-7986c2920216?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" alt="Agricultural Farm">
+                </div>
+                <div class="case-study-content">
+                    <h3 class="case-study-title">Sustainable Farm</h3>
+                    <div class="case-study-location">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <span>Central Valley, CA</span>
+                    </div>
+                    <p class="case-study-description">Smart irrigation system implementation across 500 acres of farmland with real-time monitoring capabilities.</p>
+                    <div class="case-study-results">
+                        <div class="result-item">
+                            <div class="result-value">40%</div>
+                            <div class="result-label">Less Water Used</div>
+                        </div>
+                        <div class="result-item">
+                            <div class="result-value">20%</div>
+                            <div class="result-label">Yield Increase</div>
+                        </div>
+                    </div>
+                    <a href="#" class="case-study-link" onclick="openCaseStudy('farm'); return false;">Read Full Story →</a>
+                </div>
+            </div>
+
+            <!-- Case Study 3 -->
+            <div class="case-study">
+                <div class="case-study-image">
+                    <img src="https://images.unsplash.com/photo-1580587771525-78b9dba3b914?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" alt="Residential Community">
+                </div>
+                <div class="case-study-content">
+                    <h3 class="case-study-title">Eco Community</h3>
+                    <div class="case-study-location">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <span>Austin, TX</span>
+                    </div>
+                    <p class="case-study-description">Comprehensive water management solution for a 200-home residential community with shared resources.</p>
+                    <div class="case-study-results">
+                        <div class="result-item">
+                            <div class="result-value">70%</div>
+                            <div class="result-label">Rainwater Used</div>
+                        </div>
+                        <div class="result-item">
+                            <div class="result-value">30%</div>
+                            <div class="result-label">Lower Bills</div>
+                        </div>
+                    </div>
+                    <a href="#" class="case-study-link" onclick="openCaseStudy('community'); return false;">Read Full Story →</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- CTA Section -->
+    <div class="cta-section">
+        <div class="cta-content">
+            <h2>Ready to Transform Your Water Management?</h2>
+            <p>Get in touch with our experts today for a free consultation and discover how our solutions can benefit your organization</p>
+            <a href="#" class="cta-button" onclick="showContactForm(); return false;">Get Started</a>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="water-drop water-drop-1"></div>
+        <div class="water-drop water-drop-2"></div>
+        <div class="footer-container">
+            <div class="footer-col">
+                <h3>About EcoDrops</h3>
+                <p>At EcoDrops, we're committed to transforming the way communities use water resources. Our innovative rainwater harvesting systems help conserve water and create a sustainable future.</p>
+                <div class="social-links">
+                    <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                    <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                    <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                    <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+                </div>
+            </div>
+            <div class="footer-col">
+                <h3>Quick Links</h3>
+                <ul class="footer-links">
+                    <li><a href="./home.html">Home</a></li>
+                    <li><a href="./aboutus.html">About Us</a></li>
+                    <li><a href="our_solution.html">Our Solutions</a></li>
+                    <li><a href="#">Projects</a></li>
+                    <li><a href="./Blogs.html">Blog</a></li>
+                    <li><a href="#">FAQ</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h3>Contact Info</h3>
+                <ul class="contact-info">
+                    <li>
+                        <i class="fas fa-map-marker-alt"></i>
+                        <span>123 Green Street, Eco City, EC 12345</span>
+                    </li>
+                    <li>
+                        <i class="fas fa-phone-alt"></i>
+                        <span>+1 (555) 123-4567</span>
+                    </li>
+                    <li>
+                        <i class="fas fa-envelope"></i>
+                        <span>info@ecodrops.com</span>
+                    </li>
+                    <li>
+                        <i class="fas fa-clock"></i>
+                        <span>Mon-Fri: 9am-6pm</span>
+                    </li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h3>Newsletter</h3>
+                <p>Subscribe to our newsletter for the latest updates on water conservation and our innovative solutions.</p>
+                <form class="newsletter-form" onsubmit="subscribeNewsletter(event)">
+                    <input type="email" placeholder="Your email address" required>
+                    <button type="submit"><i class="fas fa-paper-plane"></i></button>
+                </form>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2023 EcoDrops. All Rights Reserved. | <a href="#" style="color: #fff;">Privacy Policy</a> | <a href="#" style="color: #fff;">Terms of Service</a></p>
+        </div>
+    </footer>
+
+    <!-- Modal for Solution Details -->
+    <div id="solutionModal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeModal('solutionModal')">&times;</span>
+            <div id="solutionModalContent">
+                <!-- Content will be dynamically inserted here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal for Case Studies -->
+    <div id="caseStudyModal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeModal('caseStudyModal')">&times;</span>
+            <div id="caseStudyModalContent">
+                <!-- Content will be dynamically inserted here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Notification -->
+    <div id="notification" class="notification">
+        <i class="fas fa-check-circle"></i>
+        <span id="notificationMessage">Notification message</span>
+    </div>
+    <script src="./our_solution.js"></script>

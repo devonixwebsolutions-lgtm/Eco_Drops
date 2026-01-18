@@ -1,0 +1,392 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EcoDrops Blog - Sustainable Water Solutions</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+    <!-- Font Awesome CDN -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <link rel="stylesheet" href="./blogs.css">
+    <link rel="stylesheet" href="footer.css">
+
+
+<body>
+    <!-- NAVBAR -->
+    <nav class="navbar">
+        <div class="logo">
+            <img src="./images/logo-removebg-preview.png" alt="EcoDrops Logo">
+            <span>EcoDrops</span>
+        </div>
+        <div class="menu-toggle" id="mobile-menu">
+            <span class="bar"></span>
+            <span class="bar"></span>
+            <span class="bar"></span>
+        </div>
+        <ul>
+            <li><a href="./index.html">Home</a></li>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="./dev.html">Development</a></li>
+            <li><a href="./product.html">Products</a></li>
+            <li><a href="./Blogs.html" class="active">Blogs</a></li>
+            <li><a href="contactus.html">Contact Us</a></li>
+        </ul>
+        <div class="actions">
+            <a href="#" class="get-started">Get Started</a>
+            <a href="tel:+9214587645" class="phone">+92 145 876 45</a>
+        </div>
+    </nav>
+
+    <!-- Blog Header -->
+    <div class="blog-header">
+        <h1>EcoDrops Blog</h1>
+        <p>Insights, innovations, and inspirations for sustainable water solutions and environmental conservation</p>
+    </div>
+
+    <!-- Blog Container -->
+    <div class="blog-container">
+        <!-- Blog Main Content -->
+        <div class="blog-main">
+            <!-- Blog Post 1 -->
+            <article class="blog-post" data-category="water-technology"
+                data-tags="water-purification technology innovation">
+                <img src="./images/biological-method-water-treatment.jpg"
+                    alt="Water Purification Technology">
+                <div class="blog-content">
+                    <div class="blog-meta">
+                        <span><i class="far fa-calendar"></i> May 15, 2023</span>
+                        <span><i class="far fa-user"></i> Dr. Sarah Johnson</span>
+                        <span><i class="far fa-comment"></i> 24 Comments</span>
+                    </div>
+                    <h2>Revolutionary Nanotechnology in Water Purification: A Game Changer for Clean Water Access</h2>
+                    <p>Water scarcity affects billions of people worldwide, and traditional water purification methods
+                        often fall short in addressing the complex contaminants found in modern water sources. At
+                        EcoDrops, we've been pioneering the use of advanced nanotechnology to create more efficient,
+                        affordable, and sustainable water purification solutions...</p>
+                    <p>Our latest research has yielded breakthrough results in graphene oxide membranes that can filter
+                        out contaminants at the molecular level while allowing water to pass through at unprecedented
+                        rates. This technology not only removes bacteria, viruses, and heavy metals but also addresses
+                        microplastics and pharmaceutical residues that conventional methods miss...</p>
+                    <a href="#" class="read-more" onclick="openBlogPost('post1'); return false;">Read More</a>
+                </div>
+            </article>
+
+            <!-- Blog Post 2 -->
+            <article class="blog-post" data-category="environmental-impact"
+                data-tags="sustainability environment smart-cities">
+                <img src="./images/management.jpeg"
+                    alt="Sustainable Water Management">
+                <div class="blog-content">
+                    <div class="blog-meta">
+                        <span><i class="far fa-calendar"></i> April 28, 2023</span>
+                        <span><i class="far fa-user"></i> Michael Chen</span>
+                        <span><i class="far fa-comment"></i> 18 Comments</span>
+                    </div>
+                    <h2>Sustainable Water Management in Urban Environments: Lessons from Leading Smart Cities</h2>
+                    <p>As urban populations continue to grow, cities around the world face unprecedented challenges in
+                        managing water resources sustainably. Smart water management systems are emerging as a critical
+                        component of urban infrastructure, helping cities reduce waste, improve efficiency, and ensure
+                        reliable access to clean water for all residents...</p>
+                    <p>In our recent study of 50 leading smart cities, we identified key innovations and strategies that
+                        are making a significant difference. From Singapore's NEWater program to Barcelona's intelligent
+                        irrigation systems, these approaches offer valuable insights for urban planners and water
+                        utilities worldwide...</p>
+                    <a href="#" class="read-more" onclick="openBlogPost('post2'); return false;">Read More</a>
+                </div>
+            </article>
+
+            <!-- Blog Post 3 -->
+            <article class="blog-post" data-category="community-projects"
+                data-tags="community-projects rural-water sustainability">
+                <img src="./images/decentralized.jpeg"
+                    alt="Community Water Projects">
+                <div class="blog-content">
+                    <div class="blog-meta">
+                        <span><i class="far fa-calendar"></i> April 10, 2023</span>
+                        <span><i class="far fa-user"></i> Elena Rodriguez</span>
+                        <span><i class="far fa-comment"></i> 32 Comments</span>
+                    </div>
+                    <h2>Empowering Communities: The Impact of Decentralized Water Treatment Systems in Rural Areas</h2>
+                    <p>Access to clean water remains a significant challenge in many rural communities around the world.
+                        Centralized water infrastructure is often impractical due to geographical constraints, high
+                        costs, and maintenance challenges. At EcoDrops, we've been working on decentralized water
+                        treatment systems that can be implemented at the community level...</p>
+                    <p>Our latest project in partnership with local communities in Southeast Asia has demonstrated
+                        remarkable success. By training community members to operate and maintain these systems, we've
+                        not only improved access to clean water but also created sustainable livelihoods and empowered
+                        local leadership...</p>
+                    <a href="#" class="read-more" onclick="openBlogPost('post3'); return false;">Read More</a>
+                </div>
+            </article>
+        </div>
+
+        <!-- Blog Sidebar -->
+        <div class="blog-sidebar">
+            <!-- Project of the Month Widget -->
+            <div class="project-month">
+                <h3><i class="fas fa-trophy"></i> Project of the Month</h3>
+                <img src="images/biological-method-water-treatment.jpg"
+                    alt="Project of the Month">
+                <p><strong>AquaPure Initiative:</strong> Bringing clean water solutions to 5 rural communities in
+                    Southeast Asia.</p>
+
+                <div class="project-stats">
+                    <div class="stat">
+                        <span class="stat-value">5</span>
+                        <span class="stat-label">Communities</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-value">2,500+</span>
+                        <span class="stat-label">People Helped</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-value">85%</span>
+                        <span class="stat-label">Complete</span>
+                    </div>
+                </div>
+
+                <div class="project-actions">
+                    <a href="#" class="btn btn-primary" onclick="openProjectDetails(); return false;">View Details</a>
+                    <a href="#" class="btn btn-secondary" onclick="supportProject(); return false;">Support</a>
+                </div>
+            </div>
+
+            <!-- Categories Widget -->
+            <div class="sidebar-widget">
+                <h3>Categories</h3>
+                <ul class="categories-list">
+                    <li><a href="#" onclick="filterByCategory('water-technology'); return false;">Water Technology
+                            <span>(12)</span></a></li>
+                    <li><a href="#" onclick="filterByCategory('environmental-impact'); return false;">Environmental
+                            Impact <span>(8)</span></a></li>
+                    <li><a href="#" onclick="filterByCategory('community-projects'); return false;">Community Projects
+                            <span>(15)</span></a></li>
+                    <li><a href="#" onclick="filterByCategory('research-development'); return false;">Research &
+                            Development <span>(9)</span></a></li>
+                    <li><a href="#" onclick="filterByCategory('sustainability'); return false;">Sustainability
+                            <span>(11)</span></a></li>
+                    <li><a href="#" onclick="filterByCategory('industry-news'); return false;">Industry News
+                            <span>(7)</span></a></li>
+                </ul>
+
+                <div class="filter-results" id="categoryFilterResults">
+                    <p>Showing posts in category: <span id="activeCategory"></span></p>
+                </div>
+
+                <button class="clear-filter" id="clearCategoryFilter"
+                    onclick="clearCategoryFilter(); return false;">Clear Filter</button>
+            </div>
+
+            <!-- Recent Posts Widget -->
+            <div class="sidebar-widget">
+                <h3>Recent Posts</h3>
+                <ul class="recent-posts">
+                    <li>
+                        <img src="./images/desalination.jpg"
+                            alt="Recent Post">
+                        <div class="recent-post-content">
+                            <h4><a href="#" onclick="openBlogPost('recent1'); return false;">The Future of Desalination:
+                                    Innovations That Could End Water Scarcity</a></h4>
+                            <span>May 5, 2023</span>
+                        </div>
+                    </li>
+                    <li>
+                        <img src="./images/conservation.jpg"
+                            alt="Recent Post">
+                        <div class="recent-post-content">
+                            <h4><a href="#" onclick="openBlogPost('recent2'); return false;">Water Conservation in
+                                    Agriculture: Smart Irrigation Techniques</a></h4>
+                            <span>April 22, 2023</span>
+                        </div>
+                    </li>
+                    <li>
+                        <img src="./images/nnnnnnn.jpg"
+                            alt="Recent Post">
+                        <div class="recent-post-content">
+                            <h4><a href="#" onclick="openBlogPost('recent3'); return false;">The Hidden Cost of Bottled
+                                    Water: Environmental Impact</a></h4>
+                            <span>April 15, 2023</span>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- Tags Widget -->
+            <div class="sidebar-widget">
+                <h3>Popular Tags</h3>
+                <div class="tags-cloud">
+                    <a href="#" onclick="filterByTag('water-purification'); return false;">Water Purification</a>
+                    <a href="#" onclick="filterByTag('sustainability'); return false;">Sustainability</a>
+                    <a href="#" onclick="filterByTag('technology'); return false;">Technology</a>
+                    <a href="#" onclick="filterByTag('innovation'); return false;">Innovation</a>
+                    <a href="#" onclick="filterByTag('environment'); return false;">Environment</a>
+                    <a href="#" onclick="filterByTag('conservation'); return false;">Conservation</a>
+                    <a href="#" onclick="filterByTag('community'); return false;">Community</a>
+                    <a href="#" onclick="filterByTag('research'); return false;">Research</a>
+                </div>
+
+                <div class="filter-results" id="tagFilterResults">
+                    <p>Showing posts tagged with: <span id="activeTag"></span></p>
+                </div>
+
+                <button class="clear-filter" id="clearTagFilter" onclick="clearTagFilter(); return false;">Clear
+                    Filter</button>
+            </div>
+
+            <!-- Related Websites Widget -->
+            <div class="sidebar-widget">
+                <h3>Related Websites</h3>
+                <div class="related-websites">
+                    <h4>Water Organizations</h4>
+                    <div class="website-links">
+                        <a href="https://www.water.org/" target="_blank" class="website-link">
+                            <i class="fas fa-external-link-alt"></i> Water.org
+                        </a>
+                        <a href="https://www.charitywater.org/" target="_blank" class="website-link">
+                            <i class="fas fa-external-link-alt"></i> charity: water
+                        </a>
+                        <a href="https://www.unwater.org/" target="_blank" class="website-link">
+                            <i class="fas fa-external-link-alt"></i> UN Water
+                        </a>
+                    </div>
+
+                    <h4 style="margin-top: 15px;">Environmental Resources</h4>
+                    <div class="website-links">
+                        <a href="https://www.worldwildlife.org/" target="_blank" class="website-link">
+                            <i class="fas fa-external-link-alt"></i> World Wildlife Fund
+                        </a>
+                        <a href="https://www.nature.org/" target="_blank" class="website-link">
+                            <i class="fas fa-external-link-alt"></i> The Nature Conservancy
+                        </a>
+                        <a href="https://www.sierraclub.org/" target="_blank" class="website-link">
+                            <i class="fas fa-external-link-alt"></i> Sierra Club
+                        </a>
+                    </div>
+
+                    <h4 style="margin-top: 15px;">Technology & Innovation</h4>
+                    <div class="website-links">
+                        <a href="https://www.who.int/" target="_blank" class="website-link">
+                            <i class="fas fa-external-link-alt"></i> World Health Organization
+                        </a>
+                        <a href="https://www.epa.gov/" target="_blank" class="website-link">
+                            <i class="fas fa-external-link-alt"></i> Environmental Protection Agency
+                        </a>
+                        <a href="https://www.wef.org/" target="_blank" class="website-link">
+                            <i class="fas fa-external-link-alt"></i> Water Environment Federation
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Newsletter Widget -->
+            <div class="sidebar-widget">
+                <h3>Subscribe to Newsletter</h3>
+                <p>Get the latest updates on water technology and sustainability delivered to your inbox.</p>
+                <form class="newsletter-forms" onsubmit="subscribeNewsletter(event)">
+                    <input type="email" placeholder="Your email address" required>
+                    <button type="submit">Subscribe</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="water-drop water-drop-1"></div>
+        <div class="water-drop water-drop-2"></div>
+
+        <div class="footer-container">
+            <div class="footer-col">
+                <h3>About EcoDrops</h3>
+                <p>At EcoDrops, we're committed to transforming the way communities use water resources. Our innovative
+                    rainwater harvesting systems help conserve water and create a sustainable future.</p>
+                <div class="social-links">
+                    <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                    <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                    <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                    <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+                </div>
+            </div>
+
+            <div class="footer-col">
+                <h3>Quick Links</h3>
+                <ul class="footer-links">
+                    <li><a href="./home.html">Home</a></li>
+                    <li><a href="./aboutus.html">About Us</a></li>
+                    <li><a href="our_solution.html">Our Solutions</a></li>
+                    <li><a href="product.html">Projects</a></li>
+                    <li><a href="./Blogs.html">Blog</a></li>
+                    <li><a href="#">FAQ</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h3>Contact Info</h3>
+                <ul class="contact-info">
+                    <li>
+                        <i class="fas fa-map-marker-alt"></i>
+                        <span>123 Green Street, Eco City, EC 12345</span>
+                    </li>
+                    <li>
+                        <i class="fas fa-phone-alt"></i>
+                        <span>+1 (555) 123-4567</span>
+                    </li>
+                    <li>
+                        <i class="fas fa-envelope"></i>
+                        <span>info@ecodrops.com</span>
+                    </li>
+                    <li>
+                        <i class="fas fa-clock"></i>
+                        <span>Mon-Fri: 9am-6pm</span>
+                    </li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h3>Newsletter</h3>
+                <p>Subscribe to our newsletter for the latest updates on water conservation and our innovative
+                    solutions.</p>
+                <form class="newsletter-form">
+                    <input type="email" placeholder="Your email address" required>
+                    <button type="submit"><i class="fas fa-paper-plane"></i></button>
+                </form>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>&copy; 2023 EcoDrops. All Rights Reserved. | <a href="#" style="color: #fff;">Privacy Policy</a> | <a
+                    href="#" style="color: #fff;">Terms of Service</a></p>
+        </div>
+    </footer>
+    <!-- Modal for Blog Posts -->
+    <div id="blogModal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeModal('blogModal')">&times;</span>
+            <div id="blogModalContent">
+                <!-- Content will be dynamically inserted here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal for Project Details -->
+    <div id="projectModal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeModal('projectModal')">&times;</span>
+            <div id="projectModalContent">
+                <!-- Content will be dynamically inserted here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Notification -->
+    <div id="notification" class="notification">
+        <i class="fas fa-check-circle"></i>
+        <span id="notificationMessage">Notification message</span>
+    </div>
+    <script src="./blogs.js"></script>
+</body>

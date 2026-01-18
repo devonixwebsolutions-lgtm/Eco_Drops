@@ -1,0 +1,641 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rainwater Harvesting Products</title>
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+    <link rel="stylesheet" href="./product.css">
+    <link rel="stylesheet" href="footer.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+</head>
+<body>
+    <!-- NAVBAR -->
+    <nav class="navbar">
+        <div class="logo">
+            <img src="./images/logo-removebg-preview.png" alt="EcoDrops Logo">
+            <span>EcoDrops</span>
+        </div>
+        <div class="menu-toggle" id="mobile-menu">
+            <span class="bar"></span>
+            <span class="bar"></span>
+            <span class="bar"></span>
+        </div>
+        <ul>
+            <li><a href="./index.html">Home</a></li>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="./dev.html">Development</a></li>
+            <li><a href="./product.html" class="active">Products</a></li>
+            <li><a href="./Blogs.html">Blogs</a></li>
+            <li><a href="contactus.html">Contact Us</a></li>
+        </ul>
+        <div class="actions">
+            <a href="#" class="get-started">Get Started</a>
+            <a href="tel:+9214587645" class="phone">+92 145 876 45</a>
+        </div>
+    </nav>
+    
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Water Is Life. Harvest It, Don't Waste It</h1>
+            <p>Transform rainfall into a valuable resource with our innovative rainwater harvesting systems for homes and businesses</p>
+            <a href="#products" class="cta-button">Explore Solutions</a>
+        </div>
+    </section>
+    
+    <!-- Product Section -->
+    <div class="product-section" id="products">
+        <div class="section-header">
+            <h2>Our Products</h2>
+            <p>Discover our range of high-quality rainwater harvesting solutions designed for efficiency, durability, and sustainability</p>
+        </div>
+        
+        <!-- Shop Bar -->
+        <div class="shop-bar">
+            <h3>Rainwater Harvesting Solutions</h3>
+            <button class="cart-button" onclick="toggleCartSidebar()">
+                <i class="fas fa-shopping-cart"></i> Cart
+                <span class="cart-count" id="cart-count">0</span>
+            </button>
+        </div>
+        
+        <!-- Product Categories -->
+        <div class="product-categories">
+            <button class="category-btn active" onclick="filterProducts('all')">All Products</button>
+            <button class="category-btn" onclick="filterProducts('collection')">Collection</button>
+            <button class="category-btn" onclick="filterProducts('storage')">Storage</button>
+            <button class="category-btn" onclick="filterProducts('filtration')">Filtration</button>
+            <button class="category-btn" onclick="filterProducts('pumping')">Pumping</button>
+            <button class="category-btn" onclick="filterProducts('monitoring')">Monitoring</button>
+            <button class="category-btn" onclick="filterProducts('accessories')">Accessories</button>
+        </div>
+        
+        <!-- Product Grid -->
+        <div class="product-grid">
+            <!-- Product 01 -->
+            <div class="product-card" data-category="storage">
+                <div class="product-image">
+                    <img src="./images/watertank.jpg" alt="Rainwater Tank">
+                    <span class="product-badge">Best Seller</span>
+                </div>
+                <div class="product-info">
+                    <div class="product-category">Storage</div>
+                    <h3 class="product-title" onclick="showProductDetails('Rainwater Tank')">Rainwater Tank</h3>
+                    <div class="product-rating">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star-half-alt"></i>
+                        <span>(4.5)</span>
+                    </div>
+                    <p class="product-description">Durable and high-capacity tanks for effective rainwater storage. Made from food-grade materials with UV protection.</p>
+                    <div class="product-features">
+                        <div class="product-feature"><i class="fas fa-check"></i> Capacity: 1000-5000L</div>
+                        <div class="product-feature"><i class="fas fa-check"></i> 10 Year Warranty</div>
+                    </div>
+                    <div class="product-footer">
+                        <span class="product-price">$39.99</span>
+                        <button class="add-to-cart" onclick="addToCart('Rainwater Tank', 39.99)">Add to Cart</button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Product 02 -->
+            <div class="product-card" data-category="filtration">
+                <div class="product-image">
+                    <img src="./images/images (6).jpg" alt="Filtration System">
+                </div>
+                <div class="product-info">
+                    <div class="product-category">Filtration</div>
+                    <h3 class="product-title" onclick="showProductDetails('Filtration System')">Filtration System</h3>
+                    <div class="product-rating">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <span>(5.0)</span>
+                    </div>
+                    <p class="product-description">Advanced filtration systems to ensure clean and safe water. Multi-stage filtration removes contaminants effectively.</p>
+                    <div class="product-features">
+                        <div class="product-feature"><i class="fas fa-check"></i> 5-Stage Filtration</div>
+                        <div class="product-feature"><i class="fas fa-check"></i> Easy Maintenance</div>
+                    </div>
+                    <div class="product-footer">
+                        <span class="product-price">$29.99</span>
+                        <button class="add-to-cart" onclick="addToCart('Filtration System', 29.99)">Add to Cart</button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Product 03 -->
+            <div class="product-card" data-category="pumping">
+                <div class="product-image">
+                    <img src="./images/roof2.jpg" alt="Pump System">
+                </div>
+                <div class="product-info">
+                    <div class="product-category">Pumping</div>
+                    <h3 class="product-title" onclick="showProductDetails('Pump System')">Pump System</h3>
+                    <div class="product-rating">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="far fa-star"></i>
+                        <span>(4.0)</span>
+                    </div>
+                    <p class="product-description">Efficient pump systems for optimal water distribution. Energy-efficient design with automatic pressure control.</p>
+                    <div class="product-features">
+                        <div class="product-feature"><i class="fas fa-check"></i> Energy Efficient</div>
+                        <div class="product-feature"><i class="fas fa-check"></i> Quiet Operation</div>
+                    </div>
+                    <div class="product-footer">
+                        <span class="product-price">$19.99</span>
+                        <button class="add-to-cart" onclick="addToCart('Pump System', 19.99)">Add to Cart</button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Product 04 -->
+            <div class="product-card" data-category="collection">
+                <div class="product-image">
+                    <img src="./images/gutter.jpg" alt="Gutter System">
+                </div>
+                <div class="product-info">
+                    <div class="product-category">Collection</div>
+                    <h3 class="product-title" onclick="showProductDetails('Gutter System')">Gutter System</h3>
+                    <div class="product-rating">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star-half-alt"></i>
+                        <span>(4.5)</span>
+                    </div>
+                    <p class="product-description">High-quality gutters for effective rainwater collection. Seamless design prevents leaks and debris buildup.</p>
+                    <div class="product-features">
+                        <div class="product-feature"><i class="fas fa-check"></i> Seamless Design</div>
+                        <div class="product-feature"><i class="fas fa-check"></i> Rust Resistant</div>
+                    </div>
+                    <div class="product-footer">
+                        <span class="product-price">$19.99</span>
+                        <button class="add-to-cart" onclick="addToCart('Gutter System', 19.99)">Add to Cart</button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Product 05 -->
+            <div class="product-card" data-category="accessories">
+                <div class="product-image">
+                    <img src="./images/rainwater-diverter.jpg" alt="Rainwater Diverter">
+                </div>
+                <div class="product-info">
+                    <div class="product-category">Accessories</div>
+                    <h3 class="product-title" onclick="showProductDetails('Rainwater Diverter')">Rainwater Diverter</h3>
+                    <div class="product-rating">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <span>(5.0)</span>
+                    </div>
+                    <p class="product-description">Smart diverters to channel rainwater into storage tanks. Automatic operation with debris filtration.</p>
+                    <div class="product-features">
+                        <div class="product-feature"><i class="fas fa-check"></i> Automatic Operation</div>
+                        <div class="product-feature"><i class="fas fa-check"></i> Easy Installation</div>
+                    </div>
+                    <div class="product-footer">
+                        <span class="product-price">$19.99</span>
+                        <button class="add-to-cart" onclick="addToCart('Rainwater Diverter', 19.99)">Add to Cart</button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Product 06 -->
+            <div class="product-card" data-category="monitoring">
+                <div class="product-image">
+                    <img src="./images/Lovi-Water-Quality-Test-Kit.jpg" alt="Water Quality Testing Kit">
+                </div>
+                <div class="product-info">
+                    <div class="product-category">Monitoring</div>
+                    <h3 class="product-title" onclick="showProductDetails('Water Quality Testing Kit')">Water Quality Testing Kit</h3>
+                    <div class="product-rating">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="far fa-star"></i>
+                        <span>(4.0)</span>
+                    </div>
+                    <p class="product-description">Ensure the safety of your harvested rainwater with our testing kits. Comprehensive testing for all parameters.</p>
+                    <div class="product-features">
+                        <div class="product-feature"><i class="fas fa-check"></i> 15 Parameter Test</div>
+                        <div class="product-feature"><i class="fas fa-check"></i> Digital Results</div>
+                    </div>
+                    <div class="product-footer">
+                        <span class="product-price">$19.99</span>
+                        <button class="add-to-cart" onclick="addToCart('Water Quality Testing Kit', 19.99)">Add to Cart</button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Product 07 -->
+            <div class="product-card" data-category="storage">
+                <div class="product-image">
+                    <img src="./images/homestream.jpg" alt="Homestream System">
+                    <span class="product-badge">New</span>
+                </div>
+                <div class="product-info">
+                    <div class="product-category">Storage</div>
+                    <h3 class="product-title" onclick="showProductDetails('Homestream System')">Homestream System</h3>
+                    <div class="product-rating">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star-half-alt"></i>
+                        <span>(4.5)</span>
+                    </div>
+                    <p class="product-description">Integrated systems for efficient rainwater management. All-in-one solution for residential use.</p>
+                    <div class="product-features">
+                        <div class="product-feature"><i class="fas fa-check"></i> All-in-One System</div>
+                        <div class="product-feature"><i class="fas fa-check"></i> Smart Controls</div>
+                    </div>
+                    <div class="product-footer">
+                        <span class="product-price">$19.99</span>
+                        <button class="add-to-cart" onclick="addToCart('Homestream System', 19.99)">Add to Cart</button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Product 08 -->
+            <div class="product-card" data-category="storage">
+                <div class="product-image">
+                    <img src="./images/rainbrrels.jpg" alt="Rain Barrels">
+                </div>
+                <div class="product-info">
+                    <div class="product-category">Storage</div>
+                    <h3 class="product-title" onclick="showProductDetails('Rain Barrels')">Rain Barrels</h3>
+                    <div class="product-rating">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="far fa-star"></i>
+                        <span>(4.0)</span>
+                    </div>
+                    <p class="product-description">Prevent overflow and ensure safe water storage. Compact design for small spaces.</p>
+                    <div class="product-features">
+                        <div class="product-feature"><i class="fas fa-check"></i> Space Saving</div>
+                        <div class="product-feature"><i class="fas fa-check"></i> Overflow Protection</div>
+                    </div>
+                    <div class="product-footer">
+                        <span class="product-price">$19.99</span>
+                        <button class="add-to-cart" onclick="addToCart('Rain Barrels', 19.99)">Add to Cart</button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Product 09 -->
+            <div class="product-card" data-category="pumping">
+                <div class="product-image">
+                    <img src="./images/solarpowermotor.jpg" alt="Solar-Powered Water Pump">
+                    <span class="product-badge">Eco-Friendly</span>
+                </div>
+                <div class="product-info">
+                    <div class="product-category">Pumping</div>
+                    <h3 class="product-title" onclick="showProductDetails('Solar-Powered Water Pump')">Solar-Powered Water Pump</h3>
+                    <div class="product-rating">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <span>(5.0)</span>
+                    </div>
+                    <p class="product-description">Environmentally friendly solar-powered pump system. Zero electricity costs with reliable performance.</p>
+                    <div class="product-features">
+                        <div class="product-feature"><i class="fas fa-check"></i> Zero Energy Cost</div>
+                        <div class="product-feature"><i class="fas fa-check"></i> Weather Resistant</div>
+                    </div>
+                    <div class="product-footer">
+                        <span class="product-price">$49.99</span>
+                        <button class="add-to-cart" onclick="addToCart('Solar-Powered Water Pump', 49.99)">Add to Cart</button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Product 10 -->
+            <div class="product-card" data-category="accessories">
+                <div class="product-image">
+                    <img src="./images/flushdiverter.jpg" alt="First Flush Diverter">
+                </div>
+                <div class="product-info">
+                    <div class="product-category">Accessories</div>
+                    <h3 class="product-title" onclick="showProductDetails('First Flush Diverter')">First Flush Diverter</h3>
+                    <div class="product-rating">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star-half-alt"></i>
+                        <span>(4.5)</span>
+                    </div>
+                    <p class="product-description">Essential accessory for clean rainwater collection. Diverts initial contaminated water away from storage.</p>
+                    <div class="product-features">
+                        <div class="product-feature"><i class="fas fa-check"></i> Automatic Operation</div>
+                        <div class="product-feature"><i class="fas fa-check"></i> Improves Water Quality</div>
+                    </div>
+                    <div class="product-footer">
+                        <span class="product-price">$14.99</span>
+                        <button class="add-to-cart" onclick="addToCart('First Flush Diverter', 14.99)">Add to Cart</button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Product 11 -->
+            <div class="product-card" data-category="collection">
+                <div class="product-image">
+                    <img src="./images/leaf guards.jpg" alt="Leaf Guard System">
+                </div>
+                <div class="product-info">
+                    <div class="product-category">Collection</div>
+                    <h3 class="product-title" onclick="showProductDetails('Leaf Guard System')">Leaf Guard System</h3>
+                    <div class="product-rating">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="far fa-star"></i>
+                        <span>(4.0)</span>
+                    </div>
+                    <p class="product-description">Prevent leaves and debris from clogging your gutters. Self-cleaning design with minimal maintenance.</p>
+                    <div class="product-features">
+                        <div class="product-feature"><i class="fas fa-check"></i> Self-Cleaning</div>
+                        <div class="product-feature"><i class="fas fa-check"></i> Fits Most Gutters</div>
+                    </div>
+                    <div class="product-footer">
+                        <span class="product-price">$24.99</span>
+                        <button class="add-to-cart" onclick="addToCart('Leaf Guard System', 24.99)">Add to Cart</button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Product 12 -->
+            <div class="product-card" data-category="monitoring">
+                <div class="product-image">
+                    <img src="./images/waterindicator.jpg" alt="Water Level Indicator">
+                </div>
+                <div class="product-info">
+                    <div class="product-category">Monitoring</div>
+                    <h3 class="product-title" onclick="showProductDetails('Water Level Indicator')">Water Level Indicator</h3>
+                    <div class="product-rating">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star-half-alt"></i>
+                        <span>(4.5)</span>
+                    </div>
+                    <p class="product-description">Monitor your water tank levels from anywhere. Wireless system with mobile app integration.</p>
+                    <div class="product-features">
+                        <div class="product-feature"><i class="fas fa-check"></i> Wireless Monitoring</div>
+                        <div class="product-feature"><i class="fas fa-check"></i> Mobile App Control</div>
+                    </div>
+                    <div class="product-footer">
+                        <span class="product-price">$34.99</span>
+                        <button class="add-to-cart" onclick="addToCart('Water Level Indicator', 34.99)">Add to Cart</button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Product 13 -->
+            <div class="product-card" data-category="pumping">
+                <div class="product-image">
+                    <img src="./images/pressuretanks.jpg" alt="Pressure Tank">
+                </div>
+                <div class="product-info">
+                    <div class="product-category">Pumping</div>
+                    <h3 class="product-title" onclick="showProductDetails('Pressure Tank')">Pressure Tank</h3>
+                    <div class="product-rating">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="far fa-star"></i>
+                        <span>(4.0)</span>
+                    </div>
+                    <p class="product-description">Maintain consistent water pressure throughout your system. Durable construction for long life.</p>
+                    <div class="product-features">
+                        <div class="product-feature"><i class="fas fa-check"></i> Consistent Pressure</div>
+                        <div class="product-feature"><i class="fas fa-check"></i> Reduces Pump Cycling</div>
+                    </div>
+                    <div class="product-footer">
+                        <span class="product-price">$44.99</span>
+                        <button class="add-to-cart" onclick="addToCart('Pressure Tank', 44.99)">Add to Cart</button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Product 14 -->
+            <div class="product-card" data-category="filtration">
+                <div class="product-image">
+                    <img src="./images/UVsterilizer.jpg" alt="UV Sterilizer">
+                    <span class="product-badge">Advanced</span>
+                </div>
+                <div class="product-info">
+                    <div class="product-category">Filtration</div>
+                    <h3 class="product-title" onclick="showProductDetails('UV Sterilizer')">UV Sterilizer</h3>
+                    <div class="product-rating">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <span>(5.0)</span>
+                    </div>
+                    <p class="product-description">Advanced UV sterilization for complete water purification. Eliminates 99.9% of bacteria and viruses.</p>
+                    <div class="product-features">
+                        <div class="product-feature"><i class="fas fa-check"></i> Chemical-Free</div>
+                        <div class="product-feature"><i class="fas fa-check"></i> Low Maintenance</div>
+                    </div>
+                    <div class="product-footer">
+                        <span class="product-price">$59.99</span>
+                        <button class="add-to-cart" onclick="addToCart('UV Sterilizer', 59.99)">Add to Cart</button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Product 15 -->
+            <div class="product-card" data-category="accessories">
+                <div class="product-image">
+                    <img src="./images/backflow.jpg" alt="Backflow Preventer">
+                </div>
+                <div class="product-info">
+                    <div class="product-category">Accessories</div>
+                    <h3 class="product-title" onclick="showProductDetails('Backflow Preventer')">Backflow Preventer</h3>
+                    <div class="product-rating">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star-half-alt"></i>
+                        <span>(4.5)</span>
+                    </div>
+                    <p class="product-description">Protect your water supply from contamination. Essential safety device for any rainwater system.</p>
+                    <div class="product-features">
+                        <div class="product-feature"><i class="fas fa-check"></i> Prevents Contamination</div>
+                        <div class="product-feature"><i class="fas fa-check"></i> Code Compliant</div>
+                    </div>
+                    <div class="product-footer">
+                        <span class="product-price">$29.99</span>
+                        <button class="add-to-cart" onclick="addToCart('Backflow Preventer', 29.99)">Add to Cart</button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Product 16 -->
+            <div class="product-card" data-category="monitoring">
+                <div class="product-image">
+                    <img src="./images/watermeter.jpg" alt="Water Meter">
+                </div>
+                <div class="product-info">
+                    <div class="product-category">Monitoring</div>
+                    <h3 class="product-title" onclick="showProductDetails('Smart Water Meter')">Smart Water Meter</h3>
+                    <div class="product-rating">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star-half-alt"></i>
+                        <span>(4.5)</span>
+                    </div>
+                    <p class="product-description">Track your water usage in real-time. Smart meter with leak detection and usage analytics.</p>
+                    <div class="product-features">
+                        <div class="product-feature"><i class="fas fa-check"></i> Real-Time Data</div>
+                        <div class="product-feature"><i class="fas fa-check"></i> Leak Alerts</div>
+                    </div>
+                    <div class="product-footer">
+                        <span class="product-price">$39.99</span>
+                        <button class="add-to-cart" onclick="addToCart('Smart Water Meter', 39.99)">Add to Cart</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Cart Sidebar -->
+    <div id="cart-sidebar">
+        <div class="cart-header">
+            <h4>Shopping Cart</h4>
+            <button class="close-cart" onclick="toggleCartSidebar()">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        <div class="cart-items" id="cart-items">
+            <!-- Cart items will be dynamically added here -->
+            <p class="empty-cart-message">Your cart is empty</p>
+        </div>
+        <div class="cart-footer">
+            <div class="cart-total">
+                <strong>Total:</strong>
+                <span id="cart-total" class="text-success">$0.00</span>
+            </div>
+            <div class="cart-actions">
+                <button class="checkout-btn" onclick="checkout()">Checkout</button>
+                <button class="continue-btn" onclick="toggleCartSidebar()">Continue Shopping</button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Overlay for sidebar -->
+    <div id="overlay" onclick="toggleCartSidebar()"></div>
+    
+    <!-- Product Modal -->
+    <div id="productModal" class="product-modal">
+        <div class="product-modal-content">
+            <span class="close-modal" onclick="closeProductModal()">&times;</span>
+            <div id="productModalContent">
+                <!-- Content will be dynamically inserted here -->
+            </div>
+        </div>
+    </div>
+    
+    <!-- Notification -->
+    <div id="notification" class="notification">
+        <i class="fas fa-check-circle"></i>
+        <span id="notificationMessage">Notification message</span>
+    </div>
+    
+    <footer>
+        <div class="water-drop water-drop-1"></div>
+        <div class="water-drop water-drop-2"></div>
+        <div class="footer-container">
+            <div class="footer-col">
+                <h3>About EcoDrops</h3>
+                <p>At EcoDrops, we're committed to transforming the way communities use water resources. Our innovative rainwater harvesting systems help conserve water and create a sustainable future.</p>
+                <div class="social-links">
+                    <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                    <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                    <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                    <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+                </div>
+            </div>
+            <div class="footer-col">
+                <h3>Quick Links</h3>
+                <ul class="footer-links">
+                    <li><a href="./home.html">Home</a></li>
+                    <li><a href="./aboutus.html">About Us</a></li>
+                    <li><a href="#">Our Solutions</a></li>
+                    <li><a href="#">Projects</a></li>
+                    <li><a href="./Blogs.html">Blog</a></li>
+                    <li><a href="#">FAQ</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h3>Contact Info</h3>
+                <ul class="contact-info">
+                    <li>
+                        <i class="fas fa-map-marker-alt"></i>
+                        <span>123 Green Street, Eco City, EC 12345</span>
+                    </li>
+                    <li>
+                        <i class="fas fa-phone-alt"></i>
+                        <span>+1 (555) 123-4567</span>
+                    </li>
+                    <li>
+                        <i class="fas fa-envelope"></i>
+                        <span>info@ecodrops.com</span>
+                    </li>
+                    <li>
+                        <i class="fas fa-clock"></i>
+                        <span>Mon-Fri: 9am-6pm</span>
+                    </li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h3>Newsletter</h3>
+                <p>Subscribe to our newsletter for the latest updates on water conservation and our innovative solutions.</p>
+                <form class="newsletter-form" onsubmit="subscribeNewsletter(event)">
+                    <input type="email" placeholder="Your email address" required>
+                    <button type="submit"><i class="fas fa-paper-plane"></i></button>
+                </form>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2023 EcoDrops. All Rights Reserved. | <a href="#" style="color: #fff;">Privacy Policy</a> | <a href="#" style="color: #fff;">Terms of Service</a></p>
+        </div>
+    </footer>
+    
+    <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.9.2/dist/umd/popper.min.js"></script>
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+    <script src="./product.js"></script>
+</body>
+</html>

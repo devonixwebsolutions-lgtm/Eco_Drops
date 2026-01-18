@@ -1,0 +1,2175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us - EcoDrops</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <style>
+       /* Reset & Basic */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+:root {
+    --primary: #0a6ebd;
+    --primary-light: #3a8cbb;
+    --secondary: #10fc24;
+    --accent: #173f66;
+    --light: #f9f9f9;
+    --dark: #333;
+    --white: #ffffff;
+    --shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    --shadow-hover: 0 10px 25px rgba(58, 140, 187, 0.897);
+    --transition: all 0.3s ease;
+}
+body {
+    font-family: 'Poppins', sans-serif;
+    line-height: 1.6;
+    color: var(--dark);
+    overflow-x: hidden;
+}
+.container {
+    width: 90%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* NAVBAR */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 50px;
+    height: 80px;
+    background: var(--white);
+    box-shadow: 0 2px 10px rgba(10, 81, 163, 0.1);
+    position: fixed;
+    width: 100%;
+    top: 0;
+    z-index: 1000;
+    transition: var(--transition);
+}
+.navbar.scrolled {
+    padding: 10px 50px;
+    height: 70px;
+    box-shadow: var(--shadow);
+}
+.navbar .logo {
+    display: flex;
+    align-items: center;
+    font-size: 1.8rem;
+    font-weight: 700;
+    background: linear-gradient(to right, var(--secondary), var(--primary));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    transition: var(--transition);
+}
+.navbar .logo:hover {
+    background: linear-gradient(to right, var(--primary), var(--secondary));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+.navbar .logo img {
+    height: 45px;
+    margin-right: 10px;
+}
+.navbar ul {
+    list-style: none;
+    display: flex;
+    margin: 0;
+    padding: 0;
+}
+.navbar ul li {
+    margin: 0 15px;
+}
+.navbar ul li a {
+    text-decoration: none;
+    color: var(--dark);
+    font-size: 1rem;
+    font-weight: 500;
+    position: relative;
+    transition: var(--transition);
+}
+.navbar ul li a::after {
+    content: '';
+    position: absolute;
+    bottom: -5px;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background: var(--primary);
+    transition: var(--transition);
+}
+.navbar ul li a:hover {
+    color: var(--primary);
+}
+.navbar ul li a:hover::after {
+    width: 100%;
+}
+.navbar ul li a.active {
+    color: var(--primary);
+}
+.navbar ul li a.active::after {
+    width: 100%;
+}
+.navbar .actions {
+    display: flex;
+    gap: 15px;
+    align-items: center;
+}
+.navbar .actions a {
+    text-decoration: none;
+    padding: 8px 16px;
+    border-radius: 30px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    transition: var(--transition);
+}
+.navbar .get-started {
+    background: var(--primary);
+    color: var(--white);
+    box-shadow: 0 4px 8px rgba(10, 110, 189, 0.3);
+}
+.navbar .get-started:hover {
+    background: var(--primary-light);
+    transform: translateY(-3px);
+    box-shadow: 0 6px 12px rgba(10, 110, 189, 0.4);
+}
+.navbar .phone {
+    background: var(--light);
+    color: var(--primary);
+    border: 1px solid var(--primary-light);
+}
+.navbar .phone:hover {
+    background: var(--primary);
+    color: var(--white);
+}
+
+/* Mobile menu styles */
+.menu-toggle {
+    display: none;
+    flex-direction: column;
+    justify-content: space-between;
+    width: 30px;
+    height: 21px;
+    cursor: pointer;
+    z-index: 1001;
+}
+.menu-toggle .bar {
+    height: 3px;
+    width: 100%;
+    background-color: var(--primary);
+    border-radius: 3px;
+    transition: var(--transition);
+}
+
+/* About Hero Section */
+.about-hero {
+    position: relative;
+    width: 100%;
+    height: 60vh;
+    background: linear-gradient(rgba(10, 81, 163, 0.8), rgba(16, 252, 36, 0.6)), url('https://images.unsplash.com/photo-1536147116438-62679a5e01f2?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: var(--white);
+    margin-top: 80px;
+    overflow: hidden;
+}
+.about-hero::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0.3;
+    z-index: 0;
+}
+.about-hero-content {
+    position: relative;
+    z-index: 1;
+    max-width: 800px;
+    padding: 0 20px;
+}
+.about-hero h1 {
+    font-size: 3.5rem;
+    font-weight: 700;
+    margin-bottom: 1.5rem;
+    animation: fadeInUp 1s ease;
+}
+.about-hero p {
+    font-size: 1.3rem;
+    margin-bottom: 2rem;
+    animation: fadeInUp 1s ease 0.3s;
+    animation-fill-mode: both;
+}
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Animated water droplets */
+.water-droplet {
+    position: absolute;
+    width: 10px;
+    height: 10px;
+    background: rgba(255, 255, 255, 0.7);
+    border-radius: 50%;
+    animation: drop 3s infinite linear;
+}
+@keyframes drop {
+    0% {
+        transform: translateY(-100px);
+        opacity: 0;
+    }
+    10% {
+        opacity: 1;
+    }
+    90% {
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(100vh);
+        opacity: 0;
+    }
+}
+
+/* Stats Section */
+.stats-section {
+    padding: 80px 0;
+    background: var(--white);
+    position: relative;
+}
+.stats-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 30px;
+    text-align: center;
+}
+.stat-item {
+    padding: 30px;
+    border-radius: 15px;
+    background: linear-gradient(135deg, #f5f7fa 0%, #e4efe9 100%);
+    transition: var(--transition);
+    cursor: pointer;
+}
+.stat-item:hover {
+    transform: translateY(-10px);
+    box-shadow: var(--shadow-hover);
+}
+.stat-icon {
+    font-size: 3rem;
+    color: var(--primary);
+    margin-bottom: 15px;
+    transition: var(--transition);
+}
+.stat-item:hover .stat-icon {
+    transform: scale(1.2) rotate(10deg);
+}
+.stat-number {
+    font-size: 3rem;
+    font-weight: 700;
+    color: var(--accent);
+    margin-bottom: 10px;
+}
+.stat-label {
+    font-size: 1.1rem;
+    color: var(--dark);
+    font-weight: 500;
+}
+
+/* About Section */
+.about-section {
+    padding: 80px 0;
+    background: var(--light);
+}
+.about-content {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 50px;
+    align-items: center;
+}
+.about-text h2 {
+    font-size: 2.5rem;
+    margin-bottom: 20px;
+    color: var(--accent);
+    position: relative;
+    display: inline-block;
+}
+.about-text h2::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: -10px;
+    width: 60px;
+    height: 4px;
+    background: linear-gradient(to right, var(--primary), var(--secondary));
+}
+.about-text p {
+    margin-bottom: 20px;
+    color: #555;
+    line-height: 1.8;
+}
+.about-image {
+    position: relative;
+    overflow: hidden;
+    border-radius: 15px;
+    box-shadow: var(--shadow);
+    transform-style: preserve-3d;
+    transition: var(--transition);
+}
+.about-image:hover {
+    transform: rotateY(5deg) rotateX(5deg);
+}
+.about-image img {
+    width: 100%;
+    height: auto;
+    display: block;
+    transition: var(--transition);
+}
+.about-image:hover img {
+    transform: scale(1.05);
+}
+
+/* Timeline Section */
+.timeline-section {
+    padding: 80px 0;
+    background: var(--white);
+}
+.timeline {
+    position: relative;
+    max-width: 1000px;
+    margin: 0 auto;
+}
+.timeline::after {
+    content: '';
+    position: absolute;
+    width: 6px;
+    background: linear-gradient(to bottom, var(--primary), var(--secondary));
+    top: 0;
+    bottom: 0;
+    left: 50%;
+    margin-left: -3px;
+}
+.timeline-item {
+    padding: 10px 40px;
+    position: relative;
+    background-color: inherit;
+    width: 50%;
+    opacity: 0;
+    transform: translateY(50px);
+    transition: all 0.8s ease;
+}
+.timeline-item.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+.timeline-item::after {
+    content: '';
+    position: absolute;
+    width: 25px;
+    height: 25px;
+    right: -17px;
+    background-color: var(--white);
+    border: 4px solid var(--primary);
+    top: 15px;
+    border-radius: 50%;
+    z-index: 1;
+}
+.left {
+    left: 0;
+}
+.right {
+    left: 50%;
+}
+.left::before {
+    content: " ";
+    height: 0;
+    position: absolute;
+    top: 22px;
+    width: 0;
+    z-index: 1;
+    right: 30px;
+    border: medium solid var(--white);
+    border-width: 10px 0 10px 10px;
+    border-color: transparent transparent transparent var(--white);
+}
+.right::before {
+    content: " ";
+    height: 0;
+    position: absolute;
+    top: 22px;
+    width: 0;
+    z-index: 1;
+    left: 30px;
+    border: medium solid var(--white);
+    border-width: 10px 10px 10px 0;
+    border-color: transparent var(--white) transparent transparent;
+}
+.right::after {
+    left: -16px;
+}
+.timeline-content {
+    padding: 20px 30px;
+    background-color: var(--white);
+    position: relative;
+    border-radius: 15px;
+    box-shadow: var(--shadow);
+    transition: var(--transition);
+}
+.timeline-content:hover {
+    transform: scale(1.02);
+    box-shadow: var(--shadow-hover);
+}
+.timeline-date {
+    font-weight: bold;
+    color: var(--primary);
+    margin-bottom: 10px;
+}
+.timeline-title {
+    font-size: 1.3rem;
+    margin-bottom: 10px;
+    color: var(--accent);
+}
+
+/* Values Section */
+.values-section {
+    padding: 80px 0;
+    background: var(--light);
+}
+.values-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 30px;
+}
+.value-card {
+    background: var(--white);
+    padding: 30px;
+    border-radius: 15px;
+    text-align: center;
+    box-shadow: var(--shadow);
+    transition: var(--transition);
+    position: relative;
+    overflow: hidden;
+    cursor: pointer;
+}
+.value-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 5px;
+    background: linear-gradient(to right, var(--primary), var(--secondary));
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: var(--transition);
+}
+.value-card:hover {
+    transform: translateY(-10px);
+    box-shadow: var(--shadow-hover);
+}
+.value-card:hover::before {
+    transform: scaleX(1);
+}
+.value-icon {
+    font-size: 3rem;
+    color: var(--primary);
+    margin-bottom: 20px;
+    transition: var(--transition);
+}
+.value-card:hover .value-icon {
+    transform: scale(1.2) rotate(10deg);
+}
+.value-card h3 {
+    font-size: 1.5rem;
+    margin-bottom: 15px;
+    color: var(--accent);
+}
+.value-card p {
+    color: #666;
+    line-height: 1.6;
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.5s ease;
+}
+.value-card.expanded p {
+    max-height: 200px;
+}
+.expand-btn {
+    background: none;
+    border: none;
+    color: var(--primary);
+    font-weight: 600;
+    cursor: pointer;
+    margin-top: 10px;
+    transition: var(--transition);
+}
+.expand-btn:hover {
+    color: var(--secondary);
+}
+
+/* Team Section */
+.team-section {
+    padding: 80px 0;
+    background: var(--white);
+}
+.section-header {
+    text-align: center;
+    margin-bottom: 60px;
+}
+.section-header h2 {
+    font-size: 2.5rem;
+    margin-bottom: 20px;
+    color: var(--accent);
+    position: relative;
+    display: inline-block;
+}
+.section-header h2::after {
+    content: '';
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    bottom: -10px;
+    width: 80px;
+    height: 4px;
+    background: linear-gradient(to right, var(--primary), var(--secondary));
+}
+.section-header p {
+    font-size: 1.1rem;
+    color: #666;
+    max-width: 700px;
+    margin: 0 auto;
+}
+.team-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 40px;
+}
+.team-member {
+    perspective: 1000px;
+    height: 450px;
+}
+.member-card {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    transition: transform 0.8s;
+    transform-style: preserve-3d;
+    cursor: pointer;
+}
+.team-member.flipped .member-card {
+    transform: rotateY(180deg);
+}
+.member-front, .member-back {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    backface-visibility: hidden;
+    border-radius: 15px;
+    box-shadow: var(--shadow);
+    overflow: hidden;
+}
+.member-back {
+    transform: rotateY(180deg);
+    background: linear-gradient(135deg, var(--primary), var(--accent));
+    color: var(--white);
+    padding: 30px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+.member-image {
+    position: relative;
+    height: 300px;
+    overflow: hidden;
+}
+.member-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: var(--transition);
+}
+.member-front:hover .member-image img {
+    transform: scale(1.1);
+}
+.member-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(to top, rgba(10, 110, 189, 0.8), transparent);
+    opacity: 0;
+    transition: var(--transition);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+}
+.member-front:hover .member-overlay {
+    opacity: 1;
+}
+.social-links {
+    display: flex;
+    gap: 10px;
+}
+.social-links a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 50%;
+    color: var(--white);
+    transition: var(--transition);
+    transform: translateY(20px);
+    opacity: 0;
+}
+.member-front:hover .social-links a {
+    transform: translateY(0);
+    opacity: 1;
+}
+.social-links a:nth-child(1) {
+    transition-delay: 0.1s;
+}
+.social-links a:nth-child(2) {
+    transition-delay: 0.2s;
+}
+.social-links a:nth-child(3) {
+    transition-delay: 0.3s;
+}
+.social-links a:hover {
+    background: var(--secondary);
+    transform: translateY(-5px) rotate(10deg);
+}
+.member-info {
+    padding: 25px;
+    background: var(--white);
+}
+.member-info h3 {
+    font-size: 1.5rem;
+    margin-bottom: 5px;
+    color: var(--accent);
+}
+.member-info .position {
+    color: var(--primary);
+    font-weight: 600;
+    margin-bottom: 15px;
+}
+.member-info p {
+    color: #666;
+    line-height: 1.6;
+}
+.flip-hint {
+    position: absolute;
+    bottom: 10px;
+    right: 10px;
+    background: rgba(0, 0, 0, 0.5);
+    color: var(--white);
+    padding: 5px 10px;
+    border-radius: 20px;
+    font-size: 0.8rem;
+}
+.member-back h3 {
+    font-size: 1.8rem;
+    margin-bottom: 20px;
+    text-align: center;
+}
+.member-back .bio {
+    line-height: 1.8;
+    margin-bottom: 20px;
+}
+.member-back .skills {
+    margin-top: auto;
+}
+.member-back .skills h4 {
+    margin-bottom: 10px;
+}
+.skill-bar {
+    background: rgba(255, 255, 255, 0.2);
+    height: 10px;
+    border-radius: 5px;
+    margin-bottom: 10px;
+    overflow: hidden;
+}
+.skill-progress {
+    height: 100%;
+    background: var(--secondary);
+    border-radius: 5px;
+    transition: width 1s ease;
+}
+
+/* Testimonials Section */
+.testimonials-section {
+    padding: 80px 0;
+    background: var(--light);
+}
+.testimonials-container {
+    position: relative;
+    max-width: 800px;
+    margin: 0 auto;
+}
+.testimonial {
+    background: var(--white);
+    padding: 40px;
+    border-radius: 15px;
+    box-shadow: var(--shadow);
+    text-align: center;
+    display: none;
+    animation: fadeIn 0.5s ease;
+}
+.testimonial.active {
+    display: block;
+}
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+.testimonial-text {
+    font-size: 1.2rem;
+    font-style: italic;
+    color: #555;
+    margin-bottom: 30px;
+    line-height: 1.8;
+}
+.testimonial-author {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+}
+.author-avatar {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+.author-info h4 {
+    color: var(--accent);
+    margin-bottom: 5px;
+}
+.author-info p {
+    color: #666;
+    font-size: 0.9rem;
+}
+.testimonial-nav {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 30px;
+}
+.testimonial-dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: #ddd;
+    cursor: pointer;
+    transition: var(--transition);
+}
+.testimonial-dot.active {
+    background: var(--primary);
+    transform: scale(1.2);
+}
+
+/* Mission Section */
+.mission-section {
+    padding: 80px 0;
+    background: linear-gradient(135deg, #f5f7fa 0%, #e4efe9 100%);
+}
+.mission-content {
+    text-align: center;
+    max-width: 800px;
+    margin: 0 auto;
+}
+.mission-content h2 {
+    font-size: 2.5rem;
+    margin-bottom: 30px;
+    color: var(--accent);
+}
+.mission-content p {
+    font-size: 1.1rem;
+    color: #555;
+    line-height: 1.8;
+    margin-bottom: 30px;
+}
+.mission-features {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 30px;
+    margin-top: 50px;
+}
+.mission-feature {
+    background: var(--white);
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: var(--shadow);
+    transition: var(--transition);
+    cursor: pointer;
+}
+.mission-feature:hover {
+    transform: translateY(-10px);
+    box-shadow: var(--shadow-hover);
+}
+.mission-feature i {
+    font-size: 3rem;
+    color: var(--primary);
+    margin-bottom: 15px;
+    transition: var(--transition);
+}
+.mission-feature:hover i {
+    transform: scale(1.2) rotate(10deg);
+}
+.mission-feature h3 {
+    font-size: 1.3rem;
+    margin-bottom: 10px;
+    color: var(--accent);
+}
+
+/* CTA Section */
+.cta-section {
+    padding: 80px 0;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: var(--white);
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+}
+.cta-content h2 {
+    font-size: 2.5rem;
+    margin-bottom: 20px;
+    animation: pulse 2s infinite;
+}
+@keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+    100% { transform: scale(1); }
+}
+.cta-content p {
+    font-size: 1.2rem;
+    margin-bottom: 30px;
+    max-width: 700px;
+    margin-left: auto;
+    margin-right: auto;
+}
+.cta-button {
+    display: inline-block;
+    background: var(--white);
+    color: var(--primary);
+    padding: 15px 30px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    border-radius: 50px;
+    transition: var(--transition);
+    text-decoration: none;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+    position: relative;
+    overflow: hidden;
+}
+.cta-button::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: var(--secondary);
+    transition: var(--transition);
+    z-index: -1;
+}
+.cta-button:hover::before {
+    left: 0;
+}
+.cta-button:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+}
+
+/* Footer */
+footer {
+    background: linear-gradient(to right, var(--primary), var(--accent));
+    color: var(--white);
+    padding: 70px 0 0;
+    position: relative;
+    overflow: hidden;
+}
+.water-drop {
+    position: absolute;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.1);
+    animation: float 15s infinite ease-in-out;
+}
+.water-drop-1 {
+    width: 80px;
+    height: 80px;
+    top: 10%;
+    left: 5%;
+    animation-delay: 0s;
+}
+.water-drop-2 {
+    width: 120px;
+    height: 120px;
+    bottom: 10%;
+    right: 5%;
+    animation-delay: 2s;
+}
+@keyframes float {
+    0%, 100% {
+        transform: translateY(0) rotate(0deg);
+    }
+    50% {
+        transform: translateY(-20px) rotate(10deg);
+    }
+}
+.footer-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 40px;
+    position: relative;
+    z-index: 1;
+}
+.footer-col h3 {
+    font-size: 1.5rem;
+    margin-bottom: 20px;
+    position: relative;
+    padding-bottom: 10px;
+}
+.footer-col h3::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 50px;
+    height: 3px;
+    background: var(--secondary);
+}
+.footer-col p {
+    line-height: 1.8;
+    margin-bottom: 20px;
+}
+.social-links {
+    display: flex;
+    gap: 15px;
+}
+.social-links a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 50%;
+    color: var(--white);
+    transition: var(--transition);
+}
+.social-links a:hover {
+    background: var(--secondary);
+    transform: translateY(-5px) rotate(10deg);
+}
+.footer-links {
+    list-style: none;
+}
+.footer-links li {
+    margin-bottom: 12px;
+}
+.footer-links a {
+    color: rgba(255, 255, 255, 0.8);
+    text-decoration: none;
+    transition: var(--transition);
+    display: inline-block;
+}
+.footer-links a:hover {
+    color: var(--secondary);
+    transform: translateX(5px);
+}
+.contact-info {
+    list-style: none;
+}
+.contact-info li {
+    display: flex;
+    align-items: flex-start;
+    margin-bottom: 15px;
+}
+.contact-info i {
+    font-size: 1.2rem;
+    margin-right: 15px;
+    margin-top: 5px;
+    color: var(--secondary);
+}
+.newsletter-form {
+    display: flex;
+    margin-top: 20px;
+}
+.newsletter-form input {
+    flex: 1;
+    padding: 12px 15px;
+    border: none;
+    border-radius: 30px 0 0 30px;
+    outline: none;
+}
+.newsletter-form button {
+    padding: 0 20px;
+    background: var(--secondary);
+    color: var(--primary);
+    border: none;
+    border-radius: 0 30px 30px 0;
+    cursor: pointer;
+    transition: var(--transition);
+    font-weight: 600;
+}
+.newsletter-form button:hover {
+    background: var(--white);
+}
+.footer-bottom {
+    text-align: center;
+    padding: 25px 0;
+    margin-top: 50px;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    font-size: 0.9rem;
+}
+.footer-bottom a {
+    color: var(--white);
+    text-decoration: none;
+    margin: 0 10px;
+    transition: var(--transition);
+}
+.footer-bottom a:hover {
+    color: var(--secondary);
+    text-decoration: underline;
+}
+
+/* Scroll to top button */
+.scroll-top {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    width: 50px;
+    height: 50px;
+    background: var(--primary);
+    color: var(--white);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    opacity: 0;
+    visibility: hidden;
+    transition: var(--transition);
+    z-index: 999;
+    box-shadow: var(--shadow);
+}
+.scroll-top.active {
+    opacity: 1;
+    visibility: visible;
+}
+.scroll-top:hover {
+    background: var(--primary-light);
+    transform: translateY(-5px) rotate(360deg);
+}
+
+/* Animations */
+.fade-in {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+}
+.fade-in.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Notification Toast */
+.notification {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    padding: 15px 20px;
+    border-radius: 5px;
+    color: white;
+    font-weight: 500;
+    z-index: 10000;
+    transform: translateX(400px);
+    transition: transform 0.3s ease;
+}
+.notification.show {
+    transform: translateX(0);
+}
+.notification.success {
+    background-color: #4CAF50;
+}
+.notification.error {
+    background-color: #f44336;
+}
+
+/* Responsive Styles */
+@media (max-width: 992px) {
+    .navbar {
+        padding: 15px 30px;
+    }
+    .navbar.scrolled {
+        padding: 10px 30px;
+    }
+    .about-hero h1 {
+        font-size: 2.8rem;
+    }
+    .about-hero p {
+        font-size: 1.1rem;
+    }
+    .about-content {
+        grid-template-columns: 1fr;
+        gap: 30px;
+    }
+    .timeline::after {
+        left: 31px;
+    }
+    .timeline-item {
+        width: 100%;
+        padding-left: 70px;
+        padding-right: 25px;
+    }
+    .timeline-item::before {
+        left: 15px;
+    }
+    .left::after, .right::after {
+        left: 15px;
+    }
+    .right {
+        left: 0%;
+    }
+    .left::before, .right::before {
+        left: 50px;
+        border: medium solid var(--white);
+        border-width: 10px 10px 10px 0;
+        border-color: transparent var(--white) transparent transparent;
+    }
+}
+
+@media (max-width: 768px) {
+    /* Navbar Responsive Styles */
+    .navbar {
+        padding: 12px 20px;
+        height: 60px;
+    }
+    
+    .navbar.scrolled {
+        padding: 10px 20px;
+        height: 50px;
+    }
+    
+    .navbar .logo {
+        font-size: 1.5rem;
+    }
+    
+    .navbar .logo img {
+        height: 35px;
+    }
+    
+    .menu-toggle {
+        display: flex;
+    }
+    
+    .navbar ul {
+        position: fixed;
+        top: 60px;
+        left: -100%;
+        width: 100%;
+        height: calc(100vh - 60px);
+        background: var(--white);
+        flex-direction: column;
+        align-items: center;
+        justify-content: flex-start;
+        padding-top: 30px;
+        transition: var(--transition);
+        box-shadow: var(--shadow);
+        z-index: 999;
+        overflow-y: auto;
+    }
+    
+    .navbar ul.active {
+        left: 0;
+    }
+    
+    .navbar ul li {
+        margin: 15px 0;
+        width: 100%;
+        text-align: center;
+    }
+    
+    .navbar ul li a {
+        font-size: 1.1rem;
+        padding: 10px 0;
+        display: block;
+    }
+    
+    .navbar ul li a::after {
+        display: none;
+    }
+    
+    .navbar .actions {
+        position: fixed;
+        top: 60px;
+        left: -100%;
+        width: 100%;
+        flex-direction: column;
+        align-items: center;
+        padding: 20px 0;
+        background: var(--white);
+        transition: var(--transition);
+        box-shadow: var(--shadow);
+        z-index: 998;
+    }
+    
+    .navbar .actions.active {
+        left: 0;
+        top: calc(60px + (100vh - 60px) / 2);
+    }
+    
+    .navbar .actions a {
+        margin: 10px 0;
+        width: 80%;
+        text-align: center;
+    }
+    
+    .menu-toggle.active .bar:nth-child(1) {
+        transform: translateY(9px) rotate(45deg);
+    }
+    
+    .menu-toggle.active .bar:nth-child(2) {
+        opacity: 0;
+    }
+    
+    .menu-toggle.active .bar:nth-child(3) {
+        transform: translateY(-9px) rotate(-45deg);
+    }
+    
+    /* About Hero Section Responsive */
+    .about-hero {
+        height: 50vh;
+        margin-top: 60px;
+    }
+    
+    .about-hero h1 {
+        font-size: 2.2rem;
+    }
+    
+    .about-hero p {
+        font-size: 1rem;
+    }
+    
+    .section-header h2 {
+        font-size: 2rem;
+    }
+    
+    .team-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .mission-features {
+        grid-template-columns: 1fr;
+    }
+    
+    .footer-container {
+        grid-template-columns: 1fr;
+        text-align: center;
+    }
+    
+    .footer-col h3::after {
+        left: 50%;
+        transform: translateX(-50%);
+    }
+    
+    .social-links {
+        justify-content: center;
+    }
+    
+    .contact-info li {
+        justify-content: center;
+    }
+    
+    .newsletter-form {
+        max-width: 400px;
+        margin: 20px auto 0;
+    }
+}
+
+@media (max-width: 480px) {
+    .navbar {
+        padding: 10px 15px;
+    }
+    
+    .navbar .logo img {
+        height: 30px;
+    }
+    
+    .about-hero h1 {
+        font-size: 1.8rem;
+    }
+    
+    .about-hero p {
+        font-size: 0.9rem;
+    }
+    
+    .cta-button {
+        padding: 12px 25px;
+        font-size: 1rem;
+    }
+    
+    .section-header h2 {
+        font-size: 1.8rem;
+    }
+    
+    .stat-number {
+        font-size: 2.5rem;
+    }
+    
+    .timeline-item {
+        padding-left: 50px;
+        padding-right: 15px;
+    }
+    
+    .timeline-item::before {
+        left: 10px;
+    }
+    
+    .left::before, .right::before {
+        left: 30px;
+    }
+    
+    .member-card {
+        height: 400px;
+    }
+    
+    .member-image {
+        height: 250px;
+    }
+    
+    .scroll-top {
+        width: 40px;
+        height: 40px;
+        bottom: 20px;
+        right: 20px;
+    }
+    
+    .notification {
+        left: 20px;
+        right: 20px;
+        transform: translateY(100px);
+    }
+    
+    .notification.show {
+        transform: translateY(0);
+    }
+}
+    </style>
+</head>
+<body>
+    <!-- NAVBAR -->
+    <nav class="navbar">
+        <div class="logo">
+            <img src="./images/logo-removebg-preview.png" alt="EcoDrops Logo">
+            <span>EcoDrops</span>
+        </div>
+        <div class="menu-toggle" id="mobile-menu">
+            <span class="bar"></span>
+            <span class="bar"></span>
+            <span class="bar"></span>
+        </div>
+        <ul>
+            <li><a href="./index.html">Home</a></li>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="dev.html">Development</a></li>
+            <li><a href="product.html">Products</a></li>
+            <li><a href="Blogs.html">Blogs</a></li>
+            <li><a href="#contact">Contact Us</a></li>
+        </ul>
+        <div class="actions">
+            <a href="#" class="get-started">Get Started</a>
+            <a href="tel:+9214587645" class="phone">+92 145 876 45</a>
+        </div>
+    </nav>
+
+    <!-- About Hero Section -->
+    <section class="about-hero">
+        <div class="about-hero-content">
+            <h1>About EcoDrops</h1>
+            <p>Pioneering sustainable water solutions for a better tomorrow</p>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="stats-section fade-in">
+        <div class="container">
+            <div class="stats-container">
+                <div class="stat-item fade-in">
+                    <i class="fas fa-tint stat-icon"></i>
+                    <div class="stat-number" data-target="5000000">0</div>
+                    <div class="stat-label">Liters Saved</div>
+                </div>
+                <div class="stat-item fade-in">
+                    <i class="fas fa-home stat-icon"></i>
+                    <div class="stat-number" data-target="5000">0</div>
+                    <div class="stat-label">Homes Served</div>
+                </div>
+                <div class="stat-item fade-in">
+                    <i class="fas fa-building stat-icon"></i>
+                    <div class="stat-number" data-target="1200">0</div>
+                    <div class="stat-label">Commercial Projects</div>
+                </div>
+                <div class="stat-item fade-in">
+                    <i class="fas fa-leaf stat-icon"></i>
+                    <div class="stat-number" data-target="750">0</div>
+                    <div class="stat-label">Tons of CO2 Reduced</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about-section fade-in">
+        <div class="container">
+            <div class="about-content">
+                <div class="about-text">
+                    <h2>Our Story</h2>
+                    <p>EcoDrops was founded in 2015 with a simple yet powerful vision: to revolutionize water conservation through innovative rainwater harvesting solutions. What started as a small team of passionate environmentalists has grown into a leading provider of sustainable water management systems.</p>
+                    <p>Over the years, we've helped thousands of homes, businesses, and communities implement efficient rainwater harvesting systems, saving millions of liters of water and reducing environmental impact. Our commitment to innovation and sustainability drives everything we do.</p>
+                    <p>Today, EcoDrops stands at the forefront of water conservation technology, continuously developing new solutions to address the growing challenges of water scarcity and environmental sustainability.</p>
+                </div>
+                <div class="about-image">
+                    <img src="https://images.unsplash.com/photo-1533167614562-751d8b9e5f5c?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="EcoDrops Team">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Timeline Section -->
+    <section class="timeline-section fade-in">
+        <div class="container">
+            <div class="section-header">
+                <h2>Our Journey</h2>
+                <p>Key milestones in our mission to conserve water</p>
+            </div>
+            <div class="timeline">
+                <div class="timeline-item left">
+                    <div class="timeline-content">
+                        <div class="timeline-date">2015</div>
+                        <h3 class="timeline-title">Company Founded</h3>
+                        <p>EcoDrops was established with a vision to make rainwater harvesting accessible to everyone.</p>
+                    </div>
+                </div>
+                <div class="timeline-item right">
+                    <div class="timeline-content">
+                        <div class="timeline-date">2017</div>
+                        <h3 class="timeline-title">First Major Project</h3>
+                        <p>Successfully implemented rainwater harvesting systems in 50+ schools across the region.</p>
+                    </div>
+                </div>
+                <div class="timeline-item left">
+                    <div class="timeline-content">
+                        <div class="timeline-date">2019</div>
+                        <h3 class="timeline-title">Technology Innovation</h3>
+                        <p>Launched our smart monitoring system for real-time water quality and usage tracking.</p>
+                    </div>
+                </div>
+                <div class="timeline-item right">
+                    <div class="timeline-content">
+                        <div class="timeline-date">2021</div>
+                        <h3 class="timeline-title">International Expansion</h3>
+                        <p>Expanded operations to 3 new countries, reaching more communities in need.</p>
+                    </div>
+                </div>
+                <div class="timeline-item left">
+                    <div class="timeline-content">
+                        <div class="timeline-date">2023</div>
+                        <h3 class="timeline-title">5 Million Liters Milestone</h3>
+                        <p>Achieved our goal of conserving 5 million liters of water through our systems.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Values Section -->
+    <section class="values-section fade-in">
+        <div class="container">
+            <div class="section-header">
+                <h2>Our Core Values</h2>
+                <p>The principles that guide our mission and shape our company culture</p>
+            </div>
+            <div class="values-container">
+                <div class="value-card fade-in">
+                    <i class="fas fa-leaf value-icon"></i>
+                    <h3>Sustainability</h3>
+                    <p>We're committed to creating solutions that protect and preserve our planet's most precious resource.</p>
+                    <button class="expand-btn">Learn More</button>
+                </div>
+                <div class="value-card fade-in">
+                    <i class="fas fa-lightbulb value-icon"></i>
+                    <h3>Innovation</h3>
+                    <p>We continuously push boundaries to develop cutting-edge water harvesting technologies.</p>
+                    <button class="expand-btn">Learn More</button>
+                </div>
+                <div class="value-card fade-in">
+                    <i class="fas fa-users value-icon"></i>
+                    <h3>Community</h3>
+                    <p>We believe in the power of collective action to create lasting environmental change.</p>
+                    <button class="expand-btn">Learn More</button>
+                </div>
+                <div class="value-card fade-in">
+                    <i class="fas fa-award value-icon"></i>
+                    <h3>Excellence</h3>
+                    <p>We deliver the highest quality products and services to ensure customer satisfaction.</p>
+                    <button class="expand-btn">Learn More</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Team Section -->
+    <section class="team-section fade-in">
+        <div class="container">
+            <div class="section-header">
+                <h2>Meet Our Team</h2>
+                <p>The passionate individuals driving our mission forward</p>
+            </div>
+            <div class="team-grid">
+                <div class="team-member">
+                    <div class="member-card">
+                        <div class="member-front">
+                            <div class="member-image">
+                                <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="Sarah Johnson">
+                                <div class="member-overlay">
+                                    <div class="social-links">
+                                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                                        <a href="#"><i class="fab fa-twitter"></i></a>
+                                        <a href="#"><i class="fas fa-envelope"></i></a>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="member-info">
+                                <h3>Sarah Johnson</h3>
+                                <div class="position">CEO & Founder</div>
+                                <p>Environmental engineer with 15+ years of experience in water conservation technologies.</p>
+                                <div class="flip-hint">Click to flip</div>
+                            </div>
+                        </div>
+                        <div class="member-back">
+                            <h3>Sarah Johnson</h3>
+                            <div class="bio">
+                                Sarah's passion for environmental conservation began during her studies in environmental engineering. She has led numerous successful projects and is a recognized expert in sustainable water management.
+                            </div>
+                            <div class="skills">
+                                <h4>Skills</h4>
+                                <div class="skill-bar">
+                                    <div class="skill-progress" style="width: 95%"></div>
+                                </div>
+                                <div class="skill-bar">
+                                    <div class="skill-progress" style="width: 90%"></div>
+                                </div>
+                                <div class="skill-bar">
+                                    <div class="skill-progress" style="width: 85%"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="team-member">
+                    <div class="member-card">
+                        <div class="member-front">
+                            <div class="member-image">
+                                <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="Michael Chen">
+                                <div class="member-overlay">
+                                    <div class="social-links">
+                                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                                        <a href="#"><i class="fab fa-twitter"></i></a>
+                                        <a href="#"><i class="fas fa-envelope"></i></a>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="member-info">
+                                <h3>Michael Chen</h3>
+                                <div class="position">CTO</div>
+                                <p>Technology innovator specializing in smart water management systems.</p>
+                                <div class="flip-hint">Click to flip</div>
+                            </div>
+                        </div>
+                        <div class="member-back">
+                            <h3>Michael Chen</h3>
+                            <div class="bio">
+                                Michael brings a wealth of technical expertise to EcoDrops. His innovations in IoT and smart monitoring have revolutionized how we track and optimize water usage.
+                            </div>
+                            <div class="skills">
+                                <h4>Skills</h4>
+                                <div class="skill-bar">
+                                    <div class="skill-progress" style="width: 98%"></div>
+                                </div>
+                                <div class="skill-bar">
+                                    <div class="skill-progress" style="width: 92%"></div>
+                                </div>
+                                <div class="skill-bar">
+                                    <div class="skill-progress" style="width: 88%"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="team-member">
+                    <div class="member-card">
+                        <div class="member-front">
+                            <div class="member-image">
+                                <img src="https://images.unsplash.com/photo-1494790108755-2616b612b786?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="Emily Rodriguez">
+                                <div class="member-overlay">
+                                    <div class="social-links">
+                                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                                        <a href="#"><i class="fab fa-twitter"></i></a>
+                                        <a href="#"><i class="fas fa-envelope"></i></a>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="member-info">
+                                <h3>Emily Rodriguez</h3>
+                                <div class="position">Head of Operations</div>
+                                <p>Operations expert ensuring seamless project execution.</p>
+                                <div class="flip-hint">Click to flip</div>
+                            </div>
+                        </div>
+                        <div class="member-back">
+                            <h3>Emily Rodriguez</h3>
+                            <div class="bio">
+                                Emily's operational excellence ensures that every EcoDrops project is delivered on time and exceeds expectations. Her attention to detail is unmatched.
+                            </div>
+                            <div class="skills">
+                                <h4>Skills</h4>
+                                <div class="skill-bar">
+                                    <div class="skill-progress" style="width: 96%"></div>
+                                </div>
+                                <div class="skill-bar">
+                                    <div class="skill-progress" style="width: 94%"></div>
+                                </div>
+                                <div class="skill-bar">
+                                    <div class="skill-progress" style="width: 90%"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="team-member">
+                    <div class="member-card">
+                        <div class="member-front">
+                            <div class="member-image">
+                                <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="David Kim">
+                                <div class="member-overlay">
+                                    <div class="social-links">
+                                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                                        <a href="#"><i class="fab fa-twitter"></i></a>
+                                        <a href="#"><i class="fas fa-envelope"></i></a>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="member-info">
+                                <h3>David Kim</h3>
+                                <div class="position">Lead Engineer</div>
+                                <p>Civil engineering expert with a focus on sustainable infrastructure.</p>
+                                <div class="flip-hint">Click to flip</div>
+                            </div>
+                        </div>
+                        <div class="member-back">
+                            <h3>David Kim</h3>
+                            <div class="bio">
+                                David's engineering expertise has been crucial in developing our innovative harvesting systems. His designs are both efficient and environmentally friendly.
+                            </div>
+                            <div class="skills">
+                                <h4>Skills</h4>
+                                <div class="skill-bar">
+                                    <div class="skill-progress" style="width: 97%"></div>
+                                </div>
+                                <div class="skill-bar">
+                                    <div class="skill-progress" style="width: 91%"></div>
+                                </div>
+                                <div class="skill-bar">
+                                    <div class="skill-progress" style="width: 89%"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="team-member">
+                    <div class="member-card">
+                        <div class="member-front">
+                            <div class="member-image">
+                                <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="Lisa Thompson">
+                                <div class="member-overlay">
+                                    <div class="social-links">
+                                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                                        <a href="#"><i class="fab fa-twitter"></i></a>
+                                        <a href="#"><i class="fas fa-envelope"></i></a>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="member-info">
+                                <h3>Lisa Thompson</h3>
+                                <div class="position">Marketing Director</div>
+                                <p>Marketing strategist passionate about environmental causes.</p>
+                                <div class="flip-hint">Click to flip</div>
+                            </div>
+                        </div>
+                        <div class="member-back">
+                            <h3>Lisa Thompson</h3>
+                            <div class="bio">
+                                Lisa's marketing expertise has helped EcoDrops reach millions of people. Her campaigns have successfully raised awareness about water conservation.
+                            </div>
+                            <div class="skills">
+                                <h4>Skills</h4>
+                                <div class="skill-bar">
+                                    <div class="skill-progress" style="width: 95%"></div>
+                                </div>
+                                <div class="skill-bar">
+                                    <div class="skill-progress" style="width: 93%"></div>
+                                </div>
+                                <div class="skill-bar">
+                                    <div class="skill-progress" style="width: 87%"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="testimonials-section fade-in">
+        <div class="container">
+            <div class="section-header">
+                <h2>What People Say</h2>
+                <p>Hear from our satisfied clients and partners</p>
+            </div>
+            <div class="testimonials-container">
+                <div class="testimonial active">
+                    <p class="testimonial-text">"EcoDrops transformed how we manage water at our school. The system is efficient, reliable, and has significantly reduced our water bills. Highly recommended!"</p>
+                    <div class="testimonial-author">
+                        <img src="https://randomuser.me/api/portraits/women/44.jpg" alt="Jane Smith" class="author-avatar">
+                        <div class="author-info">
+                            <h4>Jane Smith</h4>
+                            <p>Principal, Green Valley School</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial">
+                    <p class="testimonial-text">"The team at EcoDrops is professional and knowledgeable. They helped us implement a comprehensive rainwater harvesting system that exceeded our expectations."</p>
+                    <div class="testimonial-author">
+                        <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="John Doe" class="author-avatar">
+                        <div class="author-info">
+                            <h4>John Doe</h4>
+                            <p>Facilities Manager, Tech Corp</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial">
+                    <p class="testimonial-text">"Working with EcoDrops has been a game-changer for our community. We now have a sustainable water solution that benefits everyone."</p>
+                    <div class="testimonial-author">
+                        <img src="https://randomuser.me/api/portraits/women/68.jpg" alt="Maria Garcia" class="author-avatar">
+                        <div class="author-info">
+                            <h4>Maria Garcia</h4>
+                            <p>Community Leader, Riverside</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="testimonial-nav">
+                <span class="testimonial-dot active" data-index="0"></span>
+                <span class="testimonial-dot" data-index="1"></span>
+                <span class="testimonial-dot" data-index="2"></span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Mission Section -->
+    <section class="mission-section fade-in">
+        <div class="container">
+            <div class="mission-content">
+                <h2>Our Mission & Vision</h2>
+                <p>At EcoDrops, we're on a mission to make rainwater harvesting accessible and efficient for everyone. We envision a world where every drop of rain is valued and utilized sustainably.</p>
+                <div class="mission-features">
+                    <div class="mission-feature">
+                        <i class="fas fa-globe-americas"></i>
+                        <h3>Global Impact</h3>
+                    </div>
+                    <div class="mission-feature">
+                        <i class="fas fa-handshake"></i>
+                        <h3>Community Focus</h3>
+                    </div>
+                    <div class="mission-feature">
+                        <i class="fas fa-seedling"></i>
+                        <h3>Sustainable Future</h3>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section fade-in">
+        <div class="container">
+            <div class="cta-content">
+                <h2>Join Us in Making a Difference</h2>
+                <p>Together, we can create a more sustainable future through innovative water conservation solutions</p>
+                <a href="#contact" class="cta-button">Get in Touch</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="water-drop water-drop-1"></div>
+        <div class="water-drop water-drop-2"></div>
+        
+        <div class="container footer-container">
+            <div class="footer-col">
+                <h3>About EcoDrops</h3>
+                <p>At EcoDrops, we're committed to transforming the way communities use water resources. Our innovative rainwater harvesting systems help conserve water and create a sustainable future.</p>
+                <div class="social-links">
+                    <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                    <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                    <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                    <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+                </div>
+            </div>
+            
+            <div class="footer-col">
+                <h3>Quick Links</h3>
+                <ul class="footer-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="#technology">Our Solutions</a></li>
+                    <li><a href="#products">Products</a></li>
+                    <li><a href="Blogs.html">Blog</a></li>
+                    <li><a href="#contact">Contact Us</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-col">
+                <h3>Contact Info</h3>
+                <ul class="contact-info">
+                    <li>
+                        <i class="fas fa-map-marker-alt"></i>
+                        <span>123 Green Street, Eco City, EC 12345</span>
+                    </li>
+                    <li>
+                        <i class="fas fa-phone-alt"></i>
+                        <span>+1 (555) 123-4567</span>
+                    </li>
+                    <li>
+                        <i class="fas fa-envelope"></i>
+                        <span>info@ecodrops.com</span>
+                    </li>
+                    <li>
+                        <i class="fas fa-clock"></i>
+                        <span>Mon-Fri: 9am-6pm</span>
+                    </li>
+                </ul>
+            </div>
+            
+            <div class="footer-col">
+                <h3>Newsletter</h3>
+                <p>Subscribe to our newsletter for the latest updates on water conservation and our innovative solutions.</p>
+                <form class="newsletter-form">
+                    <input type="email" placeholder="Your email address" required>
+                    <button type="submit"><i class="fas fa-paper-plane"></i></button>
+                </form>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            <p>&copy; 2023 EcoDrops. All Rights Reserved. | <a href="#">Privacy Policy</a> | <a href="#">Terms of Service</a></p>
+        </div>
+    </footer>
+
+    <!-- Scroll to Top Button -->
+    <div class="scroll-top" id="scrollTop">
+        <i class="fas fa-arrow-up"></i>
+    </div>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            // Mobile Menu Toggle
+            const mobileMenu = document.getElementById('mobile-menu');
+            const navLinks = document.querySelector('nav ul');
+            const actions = document.querySelector('.actions');
+            
+            mobileMenu.addEventListener('click', () => {
+                mobileMenu.classList.toggle('active');
+                navLinks.classList.toggle('active');
+                actions.classList.toggle('active');
+            });
+            
+            // Close mobile menu when clicking on a link
+            document.querySelectorAll('nav ul li a').forEach(link => {
+                link.addEventListener('click', () => {
+                    mobileMenu.classList.remove('active');
+                    navLinks.classList.remove('active');
+                    actions.classList.remove('active');
+                });
+            });
+            
+            // Sticky Navbar
+            window.addEventListener('scroll', () => {
+                const navbar = document.querySelector('.navbar');
+                if (window.scrollY > 50) {
+                    navbar.classList.add('scrolled');
+                } else {
+                    navbar.classList.remove('scrolled');
+                }
+            });
+            
+            // Scroll to Top Button
+            const scrollTop = document.getElementById('scrollTop');
+            
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 300) {
+                    scrollTop.classList.add('active');
+                } else {
+                    scrollTop.classList.remove('active');
+                }
+            });
+            
+            scrollTop.addEventListener('click', () => {
+                window.scrollTo({
+                    top: 0,
+                    behavior: 'smooth'
+                });
+            });
+            
+            // Smooth scrolling for anchor links
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    
+                    const target = document.querySelector(this.getAttribute('href'));
+                    if (target) {
+                        window.scrollTo({
+                            top: target.offsetTop - 80,
+                            behavior: 'smooth'
+                        });
+                    }
+                });
+            });
+            
+            // Fade-in Animation on Scroll
+            const elements = document.querySelectorAll(".fade-in");
+            const observer = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add("show");
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.1 });
+            
+            elements.forEach(el => observer.observe(el));
+            
+            // Animated Counter for Stats
+            const counters = document.querySelectorAll('.stat-number');
+            const speed = 200;
+            
+            const countUp = () => {
+                counters.forEach(counter => {
+                    const target = +counter.getAttribute('data-target');
+                    const count = +counter.innerText;
+                    const increment = target / speed;
+                    
+                    if (count < target) {
+                        counter.innerText = Math.ceil(count + increment);
+                        setTimeout(countUp, 10);
+                    } else {
+                        counter.innerText = target.toLocaleString();
+                    }
+                });
+            };
+            
+            // Trigger counter animation when stats section is in view
+            const statsSection = document.querySelector('.stats-section');
+            const statsObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        countUp();
+                        statsObserver.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.5 });
+            
+            statsObserver.observe(statsSection);
+            
+            // Timeline Animation
+            const timelineItems = document.querySelectorAll('.timeline-item');
+            const timelineObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('show');
+                    }
+                });
+            }, { threshold: 0.5 });
+            
+            timelineItems.forEach(item => {
+                timelineObserver.observe(item);
+            });
+            
+            // Expandable Value Cards
+            const valueCards = document.querySelectorAll('.value-card');
+            valueCards.forEach(card => {
+                const expandBtn = card.querySelector('.expand-btn');
+                expandBtn.addEventListener('click', () => {
+                    card.classList.toggle('expanded');
+                    expandBtn.textContent = card.classList.contains('expanded') ? 'Show Less' : 'Learn More';
+                });
+            });
+            
+            // Team Member Flip Cards
+            const teamMembers = document.querySelectorAll('.team-member');
+            teamMembers.forEach(member => {
+                member.addEventListener('click', () => {
+                    member.classList.toggle('flipped');
+                });
+            });
+            
+            // Testimonial Slider
+            const testimonials = document.querySelectorAll('.testimonial');
+            const dots = document.querySelectorAll('.testimonial-dot');
+            let currentTestimonial = 0;
+            
+            function showTestimonial(index) {
+                testimonials.forEach(testimonial => {
+                    testimonial.classList.remove('active');
+                });
+                dots.forEach(dot => {
+                    dot.classList.remove('active');
+                });
+                
+                testimonials[index].classList.add('active');
+                dots[index].classList.add('active');
+                currentTestimonial = index;
+            }
+            
+            dots.forEach((dot, index) => {
+                dot.addEventListener('click', () => {
+                    showTestimonial(index);
+                });
+            });
+            
+            // Auto-rotate testimonials
+            setInterval(() => {
+                currentTestimonial = (currentTestimonial + 1) % testimonials.length;
+                showTestimonial(currentTestimonial);
+            }, 5000);
+            
+            // Water droplet animation in hero section
+            function createWaterDroplet() {
+                const droplet = document.createElement('div');
+                droplet.className = 'water-droplet';
+                droplet.style.left = Math.random() * 100 + '%';
+                droplet.style.animationDuration = Math.random() * 3 + 2 + 's';
+                droplet.style.opacity = Math.random() * 0.5 + 0.3;
+                
+                document.querySelector('.about-hero').appendChild(droplet);
+                
+                // Remove droplet after animation
+                setTimeout(() => {
+                    droplet.remove();
+                }, 5000);
+            }
+            
+            // Create water droplets periodically
+            setInterval(createWaterDroplet, 300);
+            
+            // Parallax effect for hero section
+            window.addEventListener('scroll', () => {
+                const scrolled = window.pageYOffset;
+                const heroContent = document.querySelector('.about-hero-content');
+                heroContent.style.transform = `translateY(${scrolled * 0.3}px)`;
+            });
+            
+            // Interactive hover effects for stat items
+            document.querySelectorAll('.stat-item').forEach(item => {
+                item.addEventListener('mouseenter', function() {
+                    this.style.transform = 'translateY(-10px) scale(1.03)';
+                });
+                
+                item.addEventListener('mouseleave', function() {
+                    this.style.transform = 'translateY(0) scale(1)';
+                });
+            });
+            
+            // Interactive hover effects for mission features
+            document.querySelectorAll('.mission-feature').forEach(feature => {
+                feature.addEventListener('mouseenter', function() {
+                    this.style.transform = 'translateY(-10px) scale(1.03)';
+                });
+                
+                feature.addEventListener('mouseleave', function() {
+                    this.style.transform = 'translateY(0) scale(1)';
+                });
+            });
+            
+            // Newsletter Form Submission
+            const newsletterForm = document.querySelector('.newsletter-form');
+            
+            newsletterForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                
+                const email = newsletterForm.querySelector('input').value.trim();
+                const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                
+                if (emailRegex.test(email)) {
+                    showNotification('Thank you for subscribing!', 'success');
+                    newsletterForm.reset();
+                } else {
+                    showNotification('Please enter a valid email address.', 'error');
+                }
+            });
+            
+            // Show notification function
+            function showNotification(message, type) {
+                const notification = document.createElement('div');
+                notification.className = `notification ${type}`;
+                notification.textContent = message;
+                
+                document.body.appendChild(notification);
+                
+                // Show notification
+                setTimeout(() => {
+                    notification.classList.add('show');
+                }, 10);
+                
+                // Hide notification after 3 seconds
+                setTimeout(() => {
+                    notification.classList.remove('show');
+                    setTimeout(() => {
+                        document.body.removeChild(notification);
+                    }, 300);
+                }, 3000);
+            }
+        });
+    </script>
+</body>
+</html>
